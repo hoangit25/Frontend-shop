@@ -1,11 +1,16 @@
 // src/App.tsx
 import { useEffect, useRef } from "react";
 import { RouterProvider } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import { readStoredUser, useAuthStore } from "./components/store/auth-store";
 import { http } from "./components/utils/axios-config";
 import { router } from "./components/routes/index"; // Router của bạn
 import { refreshAccessToken } from "./components/utils/request-promise"
+import { useVisitorTracker } from "./components/hooks/user/useVisitorTracker";
+import "../src/components/i18n"
 export default function App() {
+  const { t } = useTranslation("common");
+  useVisitorTracker();
   const isInitialized = useAuthStore((state) => state.isInitialized);
   const setAccessToken = useAuthStore((state) => state.setAccessToken);
   const setUser = useAuthStore((state) => state.setUser);
@@ -77,9 +82,18 @@ export default function App() {
             setUser({ fullName: "User", email: "" });
           }
         }
-      } catch {
-        // Nếu không có cookie hoặc refreshToken hết hạn => coi như chưa đăng nhập
-        clearAuth();
+      } catch (err: any) {
+        // Chỉ xóa phiên đăng nhập khi server xác nhận token không hợp lệ / hết hạn (401/403)
+        // Tránh xóa mất localStorage khi lỗi mạng tạm thời hoặc 5xx sau khi redirect
+        const status = err?.response?.status;
+        if (status === 401 || status === 403) {
+          clearAuth();
+        } else {
+          const storedUser = readStoredUser();
+          if (storedUser) {
+            setUser(storedUser);
+          }
+        }
       } finally {
         // Dù thành công hay thất bại, đánh dấu đã kiểm tra xong
         setInitialized(true);
@@ -94,7 +108,7 @@ export default function App() {
     return (
       <div className="flex min-h-screen items-center justify-center bg-gray-50">
         <div className="text-sm font-medium text-gray-500 animate-pulse">
-          Đang tải ứng dụng...
+          {t("appLoading")}
         </div>
       </div>
     );

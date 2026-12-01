@@ -1,5 +1,6 @@
 // src/components/routes/index.tsx
 import { createBrowserRouter } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import GuestRoute from "./guestRoute";
 import ProtectedRoute from "./protectedRoute";
 import LayoutDefault from "../layouts/layout-default";
@@ -15,10 +16,17 @@ import CartPage from "../pages/cart/index";
 import CheckoutPage from "../pages/cart/checkout";
 import PaymentReturnPage from "../pages/checkout/payment-return";
 import OrderDetailPage from "../pages/order/order-detail";
-import UserLayout from "../layouts/information-user-default";
+import InformationUserLayoutDefault from "../layouts/information-user-default";
 import ProfilePage from "../pages/user/index";
 import OrderListUserId from "../pages/order/order-list-userId";
 import ChangePassword from "../pages/auth/change-password/index"
+import HelpLayoutDefault from "../layouts/help";
+import SupportSection from "../pages/help/index"
+import  ChatDashboard  from "../pages/help/chat-help";
+import CreateSupportTicketPage from "../pages/help/create-ticket";
+import MySupportPage from "../pages/help/my-support";
+import TicketDetailPage from "../pages/help/ticket-detail";
+import ContactPage from "../pages/help/contact"
 
 export const router = createBrowserRouter([
   // -------------------------------------------------------------
@@ -87,7 +95,7 @@ export const router = createBrowserRouter([
         element: <CheckoutPage />,
       },
       {
-        element: <UserLayout />,
+        element: <InformationUserLayoutDefault />,
         children: [
           {
             path: "/profile",
@@ -106,6 +114,36 @@ export const router = createBrowserRouter([
             element: <OrderDetailPage />,
           }
         ],
+      },
+      {
+        path:"/help",
+        element: <HelpLayoutDefault />,
+        children: [
+          {
+            index: true,
+            element: <SupportSection/>
+          },
+          {
+            path: "contact",
+            element: <CreateSupportTicketPage />
+          }
+        ]
+      },
+      {
+        path:"/contact-information",
+        element:<ContactPage/>
+      },
+      {
+        path: "/account/support",
+        element: <MySupportPage />
+      },
+      {
+        path: "/account/support/:id",
+        element: <TicketDetailPage />
+      },
+      {
+        path:"/chat",
+        element:<ChatDashboard/>
       }
     ],
   },
@@ -115,6 +153,11 @@ export const router = createBrowserRouter([
   // -------------------------------------------------------------
   {
     path: "*",
-    element: <div>404 - Trang không tồn tại</div>,
+    element: <NotFoundFallback />,
   },
 ]);
+
+function NotFoundFallback() {
+  const { t } = useTranslation("common");
+  return <div>{t("notFound")}</div>;
+}
