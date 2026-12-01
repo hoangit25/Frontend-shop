@@ -1,6 +1,6 @@
 import request from "../../utils/request";
 import type { BackendResponse } from "../../types/cart.type";
-import type { AuthUser } from "../../store/auth-store";
+import {  type AuthUser } from "../../store/auth-store";
 
 export interface UpdateProfilePayload {
   fullName?: string;
@@ -48,6 +48,8 @@ export const authService = {
 
   // Đăng xuất
   logout: () => {
-    return request.post<BackendResponse<null>>("/auth/logout");
+    return request.post<BackendResponse<null>>(
+      "/auth/logout"
+    );
   },
 };
