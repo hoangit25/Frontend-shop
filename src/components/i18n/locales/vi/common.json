@@ -1,0 +1,92 @@
+{
+  "appLoading": "Đang tải ứng dụng...",
+  "notFound": "404 - Trang không tồn tại",
+  "home": "Trang chủ",
+  "product": "Sản phẩm",
+  "order": "Đơn hàng",
+  "customer": "Khách hàng",
+  "settings": "Cài đặt",
+  "logout": "Đăng xuất",
+  "loggingOut": "Đang đăng xuất...",
+  "language": "Ngôn ngữ",
+  "login": "Đăng nhập",
+  "signUp": "Đăng ký",
+  "followUsOn": "Theo dõi chúng tôi",
+  "help": "Hỗ trợ",
+  "account": "Tài khoản",
+  "back": "Quay lại",
+  "retry": "Thử lại",
+  "reload": "Tải lại",
+  "viewAll": "Xem tất cả",
+  "navbar": {
+    "profileTitle": "Thông tin cá nhân",
+    "loginTitle": "Đăng nhập tài khoản",
+    "searchPlaceholder": "Tìm kiếm sản phẩm...",
+    "searchAria": "Tìm kiếm",
+    "cartAria": "Giỏ hàng",
+    "vietnamese": "Tiếng Việt",
+    "english": "English"
+  },
+  "footer": {
+    "customerServices": "Dịch vụ khách hàng",
+    "description": "Luôn đồng hành và hỗ trợ bạn trong mọi trải nghiệm mua sắm trực tuyến",
+    "location": "ĐỊA CHỈ",
+    "address": "754 Road, Tầng 36, New York, USA",
+    "ourShop": "Cửa hàng của chúng tôi",
+    "woodenChair": "Ghế gỗ",
+    "plasticTable": "Bàn nhựa",
+    "pendentLight": "Đèn thả trần",
+    "bottle": "Bình nước",
+    "usefulLinks": "Liên kết hữu ích",
+    "aboutUs": "Về chúng tôi",
+    "termOfService": "Điều khoản dịch vụ",
+    "privacyPolicy": "Chính sách bảo mật",
+    "shipping": "Vận chuyển"
+  },
+  "categories": {
+    "title": "Danh mục",
+    "viewAll": "Xem tất cả",
+    "loadError": "Không thể tải danh mục sản phẩm.",
+    "empty": "Chưa có danh mục nào.",
+    "prevAria": "Danh mục trước",
+    "nextAria": "Danh mục tiếp theo"
+  },
+  "hero": {
+    "discountUpTo": "GIẢM ĐẾN",
+    "voucher": "VOUCHER",
+    "shopeeHome": "SHOPEE HOME",
+    "shopeeHomeTitle": "MUA HÀNG TO CÓ SHOP-MIMU LO",
+    "shopeeHomeSub": "Miễn phí lắp đặt | Deal giảm đến 50%",
+    "liveBadge": "LIVE",
+    "liveTitle": "ĐỦ NHU CẦU HỜI MỌI DEAL",
+    "liveSub": "Giảm đến 50% | Voucher 15%",
+    "fallbackSlides": {
+      "slide1": {
+        "alt": "Ưu đãi mua sắm giày thể thao",
+        "date": "DUY NHẤT 29.10",
+        "subtitle": "Adidas Mua Sắm Mùa Lễ Hội"
+      },
+      "slide2": {
+        "alt": "Ưu đãi đồng hồ và phụ kiện",
+        "date": "ƯU ĐÃI ĐẶC BIỆT",
+        "subtitle": "Phụ Kiện Thời Trang Cao Cấp"
+      },
+      "slide3": {
+        "alt": "Ưu đãi thời trang và giày dép",
+        "date": "DEAL HOT MỖI NGÀY",
+        "subtitle": "Săn Deal Thời Trang Mùa Lễ Hội"
+      }
+    }
+  },
+  "userLayout": {
+    "myAccount": "Tài khoản của tôi",
+    "backToHome": "Về trang chủ",
+    "defaultUser": "Người dùng",
+    "accountTitle": "Tài khoản",
+    "profile": "Thông tin cá nhân",
+    "changePassword": "Đổi mật khẩu",
+    "myOrders": "Đơn hàng của tôi",
+    "orderHistory": "Lịch sử đơn hàng",
+    "logout": "Đăng xuất"
+  }
+}
