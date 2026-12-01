@@ -1,5 +1,7 @@
-import { useAuthStore } from "../store/auth-store";
-import {http} from "./axios-config"
+import {
+  useAuthStore,
+} from "../store/auth-store";
+import { http } from "./axios-config";
 
 let refreshPromise: Promise<string> | null = null;
 

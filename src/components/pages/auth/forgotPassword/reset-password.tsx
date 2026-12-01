@@ -1,11 +1,13 @@
 import { Check } from "lucide-react";
 import { Link } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 
 interface PasswordResetProps {
   onConfirm?: () => void;
 }
 
 export default function PasswordReset({ onConfirm }: PasswordResetProps) {
+  const { t } = useTranslation("auth");
   return (
     <main className="min-h-screen w-full bg-white flex items-center justify-center px-4 py-8 sm:px-6 lg:px-8">
       <div className="w-full max-w-[440px] mx-auto">
@@ -25,11 +27,11 @@ export default function PasswordReset({ onConfirm }: PasswordResetProps) {
         <div className="flex flex-col items-center text-center gap-5 sm:gap-6">
           <div className="space-y-3">
             <h1 className="text-2xl sm:text-[28px] lg:text-3xl font-bold text-[#1a1a1a] leading-tight">
-              Password reset
+              {t("resetSuccess.title")}
             </h1>
 
             <p className="text-sm sm:text-base lg:text-lg text-[#9a9a9a] leading-relaxed max-w-md mx-auto">
-              Your password has been successfully reset. Click confirm to continue.
+              {t("resetSuccess.subtitle")}
             </p>
           </div>
 
@@ -57,7 +59,7 @@ export default function PasswordReset({ onConfirm }: PasswordResetProps) {
                 cursor-pointer
               "
             >
-              Confirm
+              {t("resetSuccess.confirm")}
             </button>
           ) : (
             <Link
@@ -82,7 +84,7 @@ export default function PasswordReset({ onConfirm }: PasswordResetProps) {
                 cursor-pointer
               "
             >
-              Confirm
+              {t("resetSuccess.confirm")}
             </Link>
           )}
         </div>

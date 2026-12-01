@@ -1,5 +1,6 @@
 import { useState, useRef } from "react";
 import { Link } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import ProductItem from "./product-list";
 import Pagination from "./pagination";
 import { useProducts } from "../../hooks/products";
@@ -7,6 +8,7 @@ import { useAddToCart } from "../../hooks/cart";
 import type { Product } from "../../types/product.type";
 
 export default function ProductList() {
+  const { t } = useTranslation("products");
   const [page, setPage] = useState<number>(1);
   const limit = 15;
   const sectionRef = useRef<HTMLElement>(null);
@@ -49,7 +51,7 @@ export default function ProductList() {
     if (!productId || addingProductId) return;
 
     if (product.stock !== undefined && product.stock <= 0) {
-      setToastMessage(`Sản phẩm "${product.name}" hiện đang hết hàng!`);
+      setToastMessage(t("toast.outOfStock", { name: product.name }));
       setTimeout(() => setToastMessage(null), 3000);
       return;
     }
@@ -66,7 +68,7 @@ export default function ProductList() {
         onSuccess: () => {
           setAddingProductId(null);
           setRecentAddedId(productId);
-          setToastMessage(`Đã thêm "${product.name}" vào giỏ hàng!`);
+          setToastMessage(t("toast.added", { name: product.name }));
 
           // Tự tắt trạng thái "Đã thêm" sau 1.8 giây
           setTimeout(() => {
@@ -80,8 +82,8 @@ export default function ProductList() {
         },
         onError: (err: any) => {
           setAddingProductId(null);
-          const errMsg = err?.response?.data?.message || err?.message || "Không thể thêm vào giỏ hàng.";
-          setToastMessage(`Lỗi: ${errMsg}`);
+          const errMsg = err?.response?.data?.message || err?.message || t("toast.addFailed");
+          setToastMessage(t("toast.errorPrefix", { message: errMsg }));
           setTimeout(() => setToastMessage(null), 3500);
         },
       }
@@ -99,7 +101,7 @@ export default function ProductList() {
             to="/cart"
             className="ml-2 underline font-semibold text-orange-400 hover:text-orange-300"
           >
-            Xem giỏ
+            {t("toast.viewCart")}
           </Link>
         </div>
       )}
@@ -122,19 +124,19 @@ export default function ProductList() {
                 text-orange-600
                 tracking-wide
               ">
-                Sản phẩm nổi bật
+                {t("section.title")}
               </h2>
 
               {isFetching && !isLoading && (
                 <span className="flex items-center gap-1 text-[11px] font-normal text-orange-500 bg-orange-50 px-2 py-0.5 rounded-full animate-pulse">
                   <i className="fas fa-spinner fa-spin text-[10px]" />
-                  Đang tải...
+                  {t("section.loading")}
                 </span>
               )}
             </div>
 
             <p className="hidden sm:block text-xs text-gray-400 mt-1">
-              Khám phá các sản phẩm hot giá ưu đãi (Trang {page})
+              {t("section.subtitle", { page })}
             </p>
           </div>
         </div>
@@ -149,7 +151,7 @@ export default function ProductList() {
             transition-colors
           "
         >
-          Xem tất cả
+          {t("section.viewAll")}
           <i className="fas fa-chevron-right text-[10px]" />
         </Link>
       </div>
@@ -175,14 +177,14 @@ export default function ProductList() {
           <div className="bg-white rounded-lg p-8 flex flex-col items-center text-center border border-gray-100">
             <i className="fas fa-exclamation-circle text-3xl text-red-400 mb-3" />
             <p className="text-sm text-gray-600 mb-4">
-              {error instanceof Error ? error.message : "Không thể tải danh sách sản phẩm. Vui lòng thử lại."}
+              {error instanceof Error ? error.message : t("section.loadError")}
             </p>
             <button
               type="button"
               onClick={() => refetch()}
               className="px-5 py-2 rounded-md bg-orange-500 text-white text-sm font-medium hover:bg-orange-600 transition-colors"
             >
-              Tải lại trang
+              {t("section.reloadPage")}
             </button>
           </div>
         )}
@@ -190,7 +192,7 @@ export default function ProductList() {
         {/* Empty State */}
         {!isLoading && !isError && products.length === 0 && (
           <div className="bg-white rounded-lg py-12 text-center text-gray-400 text-sm border border-gray-100">
-            Chưa có sản phẩm nào ở trang này.
+            {t("section.emptyPage")}
           </div>
         )}
 

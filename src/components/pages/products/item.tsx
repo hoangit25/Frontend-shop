@@ -1,10 +1,12 @@
 import { useState, useMemo } from "react";
 import { useParams, Link } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import { useProductDetail } from "../../hooks/products";
 import { useAddToCart } from "../../hooks/cart";
 import type { ProductOptionValue, ProductVariant, ProductOption } from "../../api/products/product-service";
 
 const ProductDetail = () => {
+  const { t } = useTranslation("products");
   const { id } = useParams<{ id: string }>();
 
   // 1. Quản lý query Product Detail bằng TanStack Query hook
@@ -248,9 +250,9 @@ const ProductDetail = () => {
         <div className="w-16 h-16 rounded-full bg-red-50 flex items-center justify-center text-red-500 text-2xl mb-4">
           <i className="fas fa-exclamation-circle" />
         </div>
-        <h2 className="text-xl font-bold text-gray-800 mb-2">Không tìm thấy sản phẩm</h2>
+        <h2 className="text-xl font-bold text-gray-800 mb-2">{t("detail.notFoundTitle")}</h2>
         <p className="text-sm text-gray-500 max-w-md mb-6">
-          {error instanceof Error ? error.message : "Sản phẩm không tồn tại hoặc đã bị xóa."}
+          {error instanceof Error ? error.message : t("detail.notFoundDesc")}
         </p>
         <div className="flex items-center gap-3">
           <button
@@ -258,13 +260,13 @@ const ProductDetail = () => {
             onClick={() => refetch()}
             className="px-5 py-2.5 rounded-lg bg-orange-500 text-white text-sm font-medium hover:bg-orange-600 transition-colors"
           >
-            Thử lại
+            {t("detail.retry")}
           </button>
           <Link
             to="/products"
             className="px-5 py-2.5 rounded-lg border border-gray-200 text-gray-700 text-sm font-medium hover:bg-gray-50 transition-colors"
           >
-            Về danh sách sản phẩm
+            {t("detail.backToList")}
           </Link>
         </div>
       </div>
@@ -279,7 +281,7 @@ const ProductDetail = () => {
         <div className="fixed top-4 right-4 left-4 sm:left-auto sm:top-6 sm:right-6 z-50 bg-green-600 text-white px-4 sm:px-5 py-3 rounded-xl shadow-xl flex items-center gap-3 animate-bounce max-w-md sm:w-auto">
           <i className="fas fa-check-circle text-lg shrink-0" />
           <div className="min-w-0">
-            <p className="text-sm font-semibold">Đã thêm vào giỏ hàng!</p>
+            <p className="text-sm font-semibold">{t("detail.addedToast")}</p>
             <p className="text-xs text-green-100 truncate">{quantity}x {product.name}</p>
           </div>
         </div>
@@ -289,11 +291,11 @@ const ProductDetail = () => {
       <div className="w-full max-w-[1600px] mx-auto px-3 sm:px-5 lg:px-8 pt-3 sm:pt-4 pb-3">
         <nav className="flex flex-wrap items-center gap-2 text-[11px] sm:text-xs text-gray-500">
           <Link to="/" className="hover:text-[#F15A24] transition-colors shrink-0">
-            Trang chủ
+            {t("detail.home")}
           </Link>
           <i className="fas fa-chevron-right text-[9px] text-gray-400" />
           <Link to="/products" className="hover:text-[#F15A24] transition-colors shrink-0">
-            Sản phẩm
+            {t("detail.products")}
           </Link>
           <i className="fas fa-chevron-right text-[9px] text-gray-400" />
           <span className="text-gray-800 font-medium truncate min-w-0">
@@ -327,7 +329,7 @@ const ProductDetail = () => {
           flex flex-col items-center justify-center
           text-[10px] sm:text-xs font-bold tracking-wider text-gray-900 shadow-sm
         ">
-              <span>SALE</span>
+              <span>{t("detail.sale")}</span>
               <span>-{Math.round(discount)}%</span>
             </div>
           )}
@@ -366,7 +368,7 @@ const ProductDetail = () => {
                     key={index}
                     type="button"
                     onClick={() => setUserSelectedImageIndex(index)}
-                    aria-label={`Xem ảnh ${index + 1}`}
+                    aria-label={t("detail.viewImageAria", { index: index + 1 })}
                     className={`
                   shrink-0
                   w-12 h-12 sm:w-14 sm:h-14
@@ -392,7 +394,7 @@ const ProductDetail = () => {
                   <button
                     key={index}
                     type="button"
-                    aria-label={`View image ${index + 1}`}
+                    aria-label={t("detail.viewImageAria", { index: index + 1 })}
                     onClick={() => setUserSelectedImageIndex(index)}
                     className={`
                   w-2 h-2 rounded-full transition-colors
@@ -437,9 +439,9 @@ const ProductDetail = () => {
             {/* Brand & Rating */}
             <div className="flex flex-wrap items-center gap-x-3 gap-y-2 mb-4 sm:mb-5 text-xs sm:text-sm text-gray-700">
               <p className="flex items-center">
-                Thương hiệu:
+                {t("detail.brandLabel")}
                 <span className="mx-1 font-semibold text-gray-900">
-                  {product.brand || "Chính hãng"}
+                  {product.brand || t("detail.brandDefault")}
                 </span>
                 <span className="mx-1 text-[#F15A24]">♡</span>
               </p>
@@ -449,14 +451,14 @@ const ProductDetail = () => {
                   <i className="fas fa-star text-xs" />
                   <span className="font-semibold text-gray-800">{product.rating}</span>
                   {product.ratingCount ? (
-                    <span className="text-gray-400">({product.ratingCount} đánh giá)</span>
+                    <span className="text-gray-400">{t("detail.reviews", { count: product.ratingCount })}</span>
                   ) : null}
                 </div>
               )}
 
               {product.sold !== undefined && product.sold > 0 && (
                 <span className="text-gray-500">
-                  Đã bán: <strong className="text-gray-800">{product.sold}</strong>
+                  {t("detail.sold")} <strong className="text-gray-800">{product.sold}</strong>
                 </span>
               )}
             </div>
@@ -482,7 +484,7 @@ const ProductDetail = () => {
 
               {discount > 0 && (
                 <span className="px-2 py-0.5 rounded-sm bg-orange-100 text-orange-600 text-xs font-semibold">
-                  Giảm {Math.round(discount)}%
+                  {t("detail.discountPercent", { percent: Math.round(discount) })}
                 </span>
               )}
             </div>
@@ -500,7 +502,7 @@ const ProductDetail = () => {
                           {opt.name}:
                         </span>
                         <span className="text-gray-600 font-semibold">
-                          {selectedOptions[opt.name] || "Chưa chọn"}
+                          {selectedOptions[opt.name] || t("detail.unselected")}
                         </span>
                       </div>
 
@@ -584,7 +586,7 @@ const ProductDetail = () => {
               bg-[#dbf9e2] text-[#22c55e]
             ">
                   <span className="w-1.5 h-1.5 rounded-full bg-[#22c55e] mr-2" />
-                  Còn hàng ({stock} sản phẩm)
+                  {t("detail.inStock", { count: stock })}
                 </span>
               ) : (
                 <span className="
@@ -594,7 +596,7 @@ const ProductDetail = () => {
               bg-red-50 text-red-600
             ">
                   <span className="w-1.5 h-1.5 rounded-full bg-red-500 mr-2" />
-                  Tạm hết hàng
+                  {t("detail.outOfStockBadge")}
                 </span>
               )}
             </div>
@@ -602,7 +604,7 @@ const ProductDetail = () => {
             {/* Description */}
             <div className="mb-5 sm:mb-6 min-w-0">
               <h2 className="text-sm font-bold text-gray-800 uppercase tracking-wider mb-2">
-                Mô tả sản phẩm
+                {t("detail.descriptionTitle")}
               </h2>
               <p className="
             text-gray-700
@@ -610,7 +612,7 @@ const ProductDetail = () => {
             leading-relaxed whitespace-pre-line
             break-words
           ">
-                {product.description || "Chưa có mô tả chi tiết cho sản phẩm này."}
+                {product.description || t("detail.noDescription")}
               </p>
             </div>
 
@@ -623,7 +625,7 @@ const ProductDetail = () => {
           ">
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="text-xs sm:text-sm font-medium text-[#F15A24] mr-1">
-                    Tags:
+                    {t("detail.tags")}
                   </span>
                   {product.tags.map((tag, idx) => (
                     <span
@@ -663,7 +665,7 @@ const ProductDetail = () => {
           ">
                 <button
                   type="button"
-                  aria-label="Giảm số lượng"
+                  aria-label={t("detail.decreaseQtyAria")}
                   disabled={quantity <= 1 || !isAvailable}
                   onClick={() => setQuantity((prev) => Math.max(1, prev - 1))}
                   className="
@@ -682,7 +684,7 @@ const ProductDetail = () => {
 
                 <button
                   type="button"
-                  aria-label="Tăng số lượng"
+                  aria-label={t("detail.increaseQtyAria")}
                   disabled={quantity >= stock || !isAvailable}
                   onClick={() => setQuantity((prev) => prev + 1)}
                   className="
@@ -720,13 +722,13 @@ const ProductDetail = () => {
                 {addToCartMutation.isPending ? (
                   <>
                     <i className="fas fa-circle-notch fa-spin shrink-0" />
-                    <span>Đang thêm vào giỏ...</span>
+                    <span>{t("detail.adding")}</span>
                   </>
                 ) : (
                   <>
                     <i className="fas fa-cart-plus shrink-0" />
                     <span className="truncate">
-                      {isAvailable ? "Thêm vào giỏ hàng" : "Hết hàng"}
+                      {isAvailable ? t("detail.addToCart") : t("detail.outOfStockBtn")}
                     </span>
                   </>
                 )}

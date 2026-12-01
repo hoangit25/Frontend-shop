@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import { http } from "../../../utils/axios-config";
 import axios from "axios";
 
@@ -39,6 +40,7 @@ function getSavedSession(): ForgotPasswordSessionData | null {
 }
 
 export default function ForgotPassword() {
+  const { t } = useTranslation("auth");
   const navigate = useNavigate();
 
   // Đọc 1 lần duy nhất khi khởi tạo
@@ -81,7 +83,7 @@ export default function ForgotPassword() {
     e.preventDefault();
 
     if (!email.trim()) {
-      setError("Vui lòng nhập địa chỉ email của bạn.");
+      setError(t("forgotPassword.emailRequired"));
       return;
     }
 
@@ -99,7 +101,7 @@ export default function ForgotPassword() {
       const msg = axios.isAxiosError<{ message?: string }>(err)
         ? err.response?.data?.message
         : undefined;
-      setError(msg || "Gửi yêu cầu thất bại. Vui lòng thử lại.");
+      setError(msg || t("forgotPassword.sendFailed"));
     } finally {
       setLoading(false);
     }
@@ -126,7 +128,7 @@ export default function ForgotPassword() {
       const msg = axios.isAxiosError<{ message?: string }>(err)
         ? err.response?.data?.message
         : undefined;
-      throw new Error(msg || "Mã xác thực không hợp lệ hoặc đã hết hạn.", { cause: err });
+      throw new Error(msg || t("forgotPassword.invalidOtp"), { cause: err });
     }
   };
 
@@ -140,7 +142,7 @@ export default function ForgotPassword() {
       const msg = axios.isAxiosError<{ message?: string }>(err)
         ? err.response?.data?.message
         : undefined;
-      alert(msg || "Không thể gửi lại mã OTP. Vui lòng thử lại sau.");
+      alert(msg || t("forgotPassword.resendFailed"));
     }
   };
 
@@ -190,11 +192,11 @@ export default function ForgotPassword() {
         {/* Header */}
         <div className="space-y-3 mb-8">
           <h1 className="text-3xl sm:text-[32px] font-bold text-[#1a1a1a] leading-tight">
-            Forgot password
+            {t("forgotPassword.title")}
           </h1>
 
           <p className="text-base sm:text-lg text-[#8c8c8c] leading-relaxed">
-            Please enter your email to reset the password
+            {t("forgotPassword.subtitle")}
           </p>
         </div>
 
@@ -206,14 +208,14 @@ export default function ForgotPassword() {
               htmlFor="email"
               className="block text-base sm:text-lg font-semibold text-[#1a1a1a]"
             >
-              Your Email
+              {t("forgotPassword.emailLabel")}
             </label>
 
             <input
               id="email"
               name="email"
               type="email"
-              placeholder="Enter your email"
+              placeholder={t("forgotPassword.emailPlaceholder")}
               value={email}
               onChange={(e) => {
                 setEmail(e.target.value);
@@ -240,7 +242,7 @@ export default function ForgotPassword() {
               loading ? "opacity-70 cursor-not-allowed" : ""
             }`}
           >
-            {loading ? "Sending..." : "Reset Password"}
+            {loading ? t("forgotPassword.submitting") : t("forgotPassword.submit")}
           </button>
         </form>
 
@@ -251,7 +253,7 @@ export default function ForgotPassword() {
             className="inline-flex items-center gap-2 text-sm sm:text-base font-medium text-gray-600 hover:text-[#F15A24] transition-colors"
           >
             <span aria-hidden="true">←</span>
-            Back to Login
+            {t("forgotPassword.backToLogin")}
           </Link>
         </div>
       </div>

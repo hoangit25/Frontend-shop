@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import {
   CheckCircle2,
   XCircle,
@@ -24,6 +25,8 @@ const formatPrice = (price: number = 0) =>
   `₫${Math.round(price).toLocaleString("vi-VN")}`;
 
 export default function PaymentReturnPage() {
+  const { t, i18n } = useTranslation("cart");
+  const dateLocale = i18n.resolvedLanguage?.startsWith("en") ? "en-US" : "vi-VN";
   const [searchParams] = useSearchParams();
 
   // Đọc query parameters do VNPay hoặc Backend redirect về
@@ -48,7 +51,7 @@ export default function PaymentReturnPage() {
   const fetchVerification = async () => {
     if (!orderCode) {
       setIsVerifying(false);
-      setVerifyError("Không tìm thấy mã đơn hàng trong URL thanh toán.");
+      setVerifyError(t("paymentReturn.missingOrderCode"));
       return;
     }
 
@@ -73,14 +76,14 @@ export default function PaymentReturnPage() {
           // Bỏ qua nếu chưa tìm thấy bản ghi payment chi tiết
         }
       } else {
-        setVerifyError("Không tìm thấy thông tin đơn hàng trên hệ thống.");
+        setVerifyError(t("paymentReturn.orderNotFound"));
       }
     } catch (err: any) {
       console.error("Lỗi xác thực đơn hàng:", err);
       setVerifyError(
         err?.response?.data?.message ||
           err?.message ||
-          "Không thể xác thực trạng thái đơn hàng từ máy chủ."
+          t("paymentReturn.verifyFailed")
       );
     } finally {
       setIsVerifying(false);
@@ -117,7 +120,7 @@ export default function PaymentReturnPage() {
     } catch (err: any) {
       alert(
         err?.response?.data?.message ||
-          "Không thể tạo lại liên kết thanh toán VNPay."
+          t("paymentReturn.retryPaymentFailed")
       );
     } finally {
       setIsRetrying(false);
@@ -136,16 +139,15 @@ export default function PaymentReturnPage() {
         </div>
 
         <h2 className="text-xl font-bold text-gray-900 sm:text-2xl">
-          Đang xác thực giao dịch...
+          {t("paymentReturn.verifyingTitle")}
         </h2>
         <p className="mt-2 max-w-md text-center text-sm text-gray-500">
-          Hệ thống đang đối chiếu chữ ký số và xác nhận kết quả thanh toán với
-          máy chủ VNPay. Vui lòng không đóng trang.
+          {t("paymentReturn.verifyingDesc")}
         </p>
 
         {orderCode && (
           <span className="mt-4 rounded-full bg-gray-100 px-3.5 py-1 text-xs font-semibold text-gray-700">
-            Mã đơn: {orderCode}
+            {t("paymentReturn.orderCodeBadge", { code: orderCode })}
           </span>
         )}
       </div>
@@ -162,7 +164,7 @@ export default function PaymentReturnPage() {
           </div>
 
           <h1 className="text-xl font-bold text-gray-900">
-            Không thể xác thực giao dịch
+            {t("paymentReturn.errorTitle")}
           </h1>
           <p className="mt-2 text-sm text-gray-600">{verifyError}</p>
 
@@ -173,13 +175,13 @@ export default function PaymentReturnPage() {
               className="inline-flex items-center justify-center gap-2 rounded-xl border border-gray-300 px-4 py-2.5 text-xs font-semibold text-gray-700 hover:bg-gray-50"
             >
               <RefreshCw className="h-4 w-4" />
-              Thử kiểm tra lại
+              {t("paymentReturn.retryCheck")}
             </button>
             <Link
               to="/"
               className="inline-flex items-center justify-center gap-2 rounded-xl bg-gray-900 px-4 py-2.5 text-xs font-semibold text-white hover:bg-black"
             >
-              Về trang chủ
+              {t("paymentReturn.backHome")}
             </Link>
           </div>
         </div>
@@ -215,18 +217,18 @@ export default function PaymentReturnPage() {
 
             <h1 className="text-2xl font-bold sm:text-3xl">
               {isPaidSuccess
-                ? "Thanh toán thành công!"
-                : "Thanh toán chưa hoàn tất"}
+                ? t("paymentReturn.successTitle")
+                : t("paymentReturn.failedTitle")}
             </h1>
 
             <p className="mt-2 text-sm text-white/90">
               {isPaidSuccess
-                ? "Đơn hàng của bạn đã được thanh toán và chuyển sang trạng thái đã xác nhận."
+                ? t("paymentReturn.successDesc")
                 : urlMessage ||
                   payment?.failureReason ||
                   (vnpResponseCode === "24"
-                    ? "Giao dịch đã bị huỷ bởi người dùng trên cổng VNPay."
-                    : "Giao dịch không thành công hoặc chữ ký không hợp lệ.")}
+                    ? t("paymentReturn.cancelledByUser")
+                    : t("paymentReturn.failedDefault"))}
             </p>
           </div>
 
@@ -234,14 +236,14 @@ export default function PaymentReturnPage() {
           <div className="p-6 sm:p-8">
             <div className="rounded-xl border border-gray-100 bg-gray-50/70 p-4 sm:p-5">
               <h2 className="mb-3 text-xs font-bold uppercase tracking-wider text-gray-500">
-                Thông tin giao dịch & Đối soát (VNPay Sandbox)
+                {t("paymentReturn.detailsTitle")}
               </h2>
 
               <dl className="space-y-2.5 text-xs sm:text-sm">
                 <div className="flex items-center justify-between">
                   <dt className="flex items-center gap-1.5 text-gray-500">
                     <Hash className="h-4 w-4 text-gray-400" />
-                    <span>Mã tham chiếu đơn hàng (vnp_TxnRef):</span>
+                    <span>{t("paymentReturn.txnRef")}</span>
                   </dt>
                   <dd className="font-bold text-gray-900">
                     {order?.orderCode || orderCode}
@@ -252,7 +254,7 @@ export default function PaymentReturnPage() {
                   <div className="flex items-center justify-between">
                     <dt className="flex items-center gap-1.5 text-gray-500">
                       <CreditCard className="h-4 w-4 text-gray-400" />
-                      <span>Mã giao dịch VNPay (vnp_TransactionNo):</span>
+                      <span>{t("paymentReturn.txnNo")}</span>
                     </dt>
                     <dd className="font-mono font-semibold text-blue-700 bg-blue-50 px-2 py-0.5 rounded">
                       {transactionNo}
@@ -264,7 +266,7 @@ export default function PaymentReturnPage() {
                   <div className="flex items-center justify-between">
                     <dt className="flex items-center gap-1.5 text-gray-500">
                       <Building2 className="h-4 w-4 text-gray-400" />
-                      <span>Mã GD Ngân hàng (vnp_BankTranNo):</span>
+                      <span>{t("paymentReturn.bankTranNo")}</span>
                     </dt>
                     <dd className="font-mono text-gray-700">
                       {payment.bankTranNo}
@@ -276,7 +278,7 @@ export default function PaymentReturnPage() {
                   <div className="flex items-center justify-between">
                     <dt className="flex items-center gap-1.5 text-gray-500">
                       <Building2 className="h-4 w-4 text-gray-400" />
-                      <span>Ngân hàng thanh toán:</span>
+                      <span>{t("paymentReturn.bankCode")}</span>
                     </dt>
                     <dd className="font-semibold text-gray-800">
                       {bankCode}
@@ -287,18 +289,18 @@ export default function PaymentReturnPage() {
                 <div className="flex items-center justify-between">
                   <dt className="flex items-center gap-1.5 text-gray-500">
                     <Clock className="h-4 w-4 text-gray-400" />
-                    <span>Thời gian ghi nhận:</span>
+                    <span>{t("paymentReturn.recordedAt")}</span>
                   </dt>
                   <dd className="text-gray-700">
                     {order?.paidAt
-                      ? new Date(order.paidAt).toLocaleString("vi-VN")
-                      : new Date().toLocaleString("vi-VN")}
+                      ? new Date(order.paidAt).toLocaleString(dateLocale)
+                      : new Date().toLocaleString(dateLocale)}
                   </dd>
                 </div>
 
                 <div className="border-t border-gray-200/60 pt-2.5 flex items-center justify-between">
                   <dt className="font-semibold text-gray-700">
-                    Tổng số tiền thanh toán:
+                    {t("paymentReturn.totalAmount")}
                   </dt>
                   <dd className="text-base font-bold text-[#ee4d2d]">
                     {formatPrice(totalAmount)}
@@ -306,7 +308,7 @@ export default function PaymentReturnPage() {
                 </div>
 
                 <div className="flex items-center justify-between">
-                  <dt className="text-gray-500">Trạng thái đơn hàng:</dt>
+                  <dt className="text-gray-500">{t("paymentReturn.orderStatus")}</dt>
                   <dd>
                     <span
                       className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold ${
@@ -315,7 +317,7 @@ export default function PaymentReturnPage() {
                           : "bg-rose-100 text-rose-800"
                       }`}
                     >
-                      {isPaidSuccess ? "ĐÃ THANH TOÁN" : "CHƯA THANH TOÁN"}
+                      {isPaidSuccess ? t("paymentReturn.paidBadge") : t("paymentReturn.unpaidBadge")}
                     </span>
                   </dd>
                 </div>
@@ -326,12 +328,9 @@ export default function PaymentReturnPage() {
             <div className="mt-4 rounded-xl border border-blue-100 bg-blue-50/60 p-3 text-xs text-blue-900 flex items-start gap-2">
               <ShieldCheck className="h-4 w-4 shrink-0 text-blue-600 mt-0.5" />
               <div>
-                <p className="font-semibold">Bảo mật & Đối soát Sandbox:</p>
+                <p className="font-semibold">{t("paymentReturn.sandboxTitle")}</p>
                 <p className="mt-0.5 text-blue-800/90 leading-relaxed">
-                  Giao dịch đã được máy chủ Backend kiểm tra chữ ký số HMAC-SHA512
-                  và khớp với số tiền thực tế trong cơ sở dữ liệu. Bạn có thể sử
-                  dụng <strong>Mã GD VNPay: {transactionNo || orderCode}</strong> để
-                  đối soát trực tiếp trên trang quản trị Merchant Sandbox.
+                  {t("paymentReturn.sandboxDesc", { code: transactionNo || orderCode })}
                 </p>
               </div>
             </div>
@@ -345,7 +344,7 @@ export default function PaymentReturnPage() {
                     className="inline-flex items-center justify-center gap-2 rounded-xl border border-gray-300 bg-white px-5 py-3 text-xs font-semibold text-gray-700 transition hover:bg-gray-50"
                   >
                     <ShoppingBag className="h-4 w-4" />
-                    Tiếp tục mua sắm
+                    {t("paymentReturn.continueShopping")}
                   </Link>
 
                   {order?._id && (
@@ -354,7 +353,7 @@ export default function PaymentReturnPage() {
                       className="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#ee4d2d] to-[#ff5722] px-5 py-3 text-xs font-bold text-white shadow-sm shadow-orange-500/20 transition hover:from-[#d73211] hover:to-[#ee4d2d]"
                     >
                       <FileText className="h-4 w-4" />
-                      Xem chi tiết đơn hàng
+                      {t("paymentReturn.viewOrderDetail")}
                       <ArrowRight className="h-4 w-4" />
                     </Link>
                   )}
@@ -366,7 +365,7 @@ export default function PaymentReturnPage() {
                     className="inline-flex items-center justify-center gap-2 rounded-xl border border-gray-300 bg-white px-5 py-3 text-xs font-semibold text-gray-700 transition hover:bg-gray-50"
                   >
                     <ShoppingBag className="h-4 w-4" />
-                    Quay lại Giỏ hàng
+                    {t("paymentReturn.backToCart")}
                   </Link>
 
                   <button
@@ -378,12 +377,12 @@ export default function PaymentReturnPage() {
                     {isRetrying ? (
                       <>
                         <Loader2 className="h-4 w-4 animate-spin" />
-                        Đang tạo lại liên kết...
+                        {t("paymentReturn.recreatingLink")}
                       </>
                     ) : (
                       <>
                         <RefreshCw className="h-4 w-4" />
-                        Thanh toán lại qua VNPay
+                        {t("paymentReturn.retryVnpay")}
                       </>
                     )}
                   </button>

@@ -1,6 +1,7 @@
 
 import { useMemo, useState, useEffect, type FormEvent, type ReactNode } from "react";
 import { useNavigate } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import axios from "axios";
 import {
   Eye,
@@ -37,6 +38,7 @@ const PasswordField = ({
   onChange,
   onToggle,
 }: PasswordFieldProps) => {
+  const { t } = useTranslation("auth");
   return (
     <div className="min-w-0 space-y-2">
       <label
@@ -60,7 +62,7 @@ const PasswordField = ({
         <button
           type="button"
           onClick={onToggle}
-          aria-label={show ? "Ẩn mật khẩu" : "Hiện mật khẩu"}
+          aria-label={show ? t("changePassword.hidePasswordAria") : t("changePassword.showPasswordAria")}
           className="absolute right-3 top-1/2 -translate-y-1/2 rounded-md p-1 text-gray-400 transition hover:text-gray-700"
         >
           {show ? <EyeOff size={18} /> : <Eye size={18} />}
@@ -87,6 +89,7 @@ const Requirement = ({ met, children }: RequirementProps) => (
 );
 
 const ChangePassword = () => {
+  const { t } = useTranslation("auth");
   const navigate = useNavigate();
   const accessToken = useAuthStore((state) => state.accessToken);
   const user = useAuthStore((state) => state.user);
@@ -120,44 +123,36 @@ const ChangePassword = () => {
   const requirements = useMemo(
     () => [
       {
-        label: "Ít nhất 6 ký tự",
+        label: t("changePassword.rules.minLength"),
         met: newPassword.length >= 6,
       },
       {
-        label: "Không quá 20 ký tự",
+        label: t("changePassword.rules.maxLength"),
         met: newPassword.length > 0 && newPassword.length <= 20,
       },
       {
-        label: "Có chữ cái viết hoa",
+        label: t("changePassword.rules.uppercase"),
         met: /[A-Z]/.test(newPassword),
       },
       {
-        label: "Có chữ cái viết thường",
+        label: t("changePassword.rules.lowercase"),
         met: /[a-z]/.test(newPassword),
       },
       {
-        label: "Có ít nhất một chữ số",
+        label: t("changePassword.rules.number"),
         met: /\d/.test(newPassword),
       },
       {
-        label: "Có ký tự đặc biệt (@$!%*?&)",
+        label: t("changePassword.rules.special"),
         met: /[@$!%*?&]/.test(newPassword),
       },
     ],
-    [newPassword]
+    [newPassword, t]
   );
 
   const strength = requirements.filter((item) => item.met).length;
 
-  const strengthLabel = [
-    "Chưa có",
-    "Rất yếu",
-    "Yếu",
-    "Trung bình",
-    "Khá tốt",
-    "Tốt",
-    "Mạnh",
-  ][strength];
+  const strengthLabel = t(`changePassword.strengthLevels.${strength}`);
 
   const passwordsMatch =
     confirmPassword.length > 0 && newPassword === confirmPassword;
@@ -175,7 +170,7 @@ const ChangePassword = () => {
     if (!currentPassword) {
       setStatusMessage({
         type: "error",
-        text: "Vui lòng nhập mật khẩu hiện tại.",
+        text: t("changePassword.errors.currentRequired"),
       });
       return;
     }
@@ -183,7 +178,7 @@ const ChangePassword = () => {
     if (strength < requirements.length) {
       setStatusMessage({
         type: "error",
-        text: "Mật khẩu mới chưa đáp ứng đủ các yêu cầu bảo mật.",
+        text: t("changePassword.errors.requirements"),
       });
       return;
     }
@@ -191,7 +186,7 @@ const ChangePassword = () => {
     if (currentPassword === newPassword) {
       setStatusMessage({
         type: "error",
-        text: "Mật khẩu mới phải khác mật khẩu hiện tại.",
+        text: t("changePassword.errors.samePassword"),
       });
       return;
     }
@@ -199,7 +194,7 @@ const ChangePassword = () => {
     if (!passwordsMatch) {
       setStatusMessage({
         type: "error",
-        text: "Mật khẩu xác nhận không khớp.",
+        text: t("changePassword.errors.mismatch"),
       });
       return;
     }
@@ -214,7 +209,7 @@ const ChangePassword = () => {
 
       setStatusMessage({
         type: "success",
-        text: "Đổi mật khẩu thành công!",
+        text: t("changePassword.success"),
       });
 
       setCurrentPassword("");
@@ -229,7 +224,7 @@ const ChangePassword = () => {
         type: "error",
         text:
           apiMessage ||
-          "Không thể đổi mật khẩu. Vui lòng kiểm tra lại mật khẩu hiện tại.",
+          t("changePassword.errors.failed"),
       });
     } finally {
       setIsSaving(false);
@@ -247,10 +242,10 @@ const ChangePassword = () => {
 
           <div className="min-w-0">
             <h1 className="text-lg font-bold text-gray-800 sm:text-xl">
-              Đổi mật khẩu
+              {t("changePassword.pageTitle")}
             </h1>
             <p className="mt-1 text-xs text-gray-500 sm:text-sm">
-              Cập nhật mật khẩu để bảo vệ tài khoản của bạn.
+              {t("changePassword.pageSubtitle")}
             </p>
           </div>
         </div>
@@ -267,10 +262,10 @@ const ChangePassword = () => {
 
             <div className="min-w-0">
               <h2 className="text-sm font-semibold text-gray-800 sm:text-base">
-                Thông tin mật khẩu
+                {t("changePassword.sectionTitle")}
               </h2>
               <p className="mt-0.5 text-xs text-gray-500">
-                Nhập thông tin để thay đổi mật khẩu.
+                {t("changePassword.sectionSubtitle")}
               </p>
             </div>
           </div>
@@ -279,8 +274,8 @@ const ChangePassword = () => {
             {/* Current password */}
             <PasswordField
               id="currentPassword"
-              label="Mật khẩu hiện tại"
-              placeholder="Nhập mật khẩu hiện tại"
+              label={t("changePassword.currentLabel")}
+              placeholder={t("changePassword.currentPlaceholder")}
               value={currentPassword}
               show={showCurrent}
               onChange={setCurrentPassword}
@@ -292,8 +287,8 @@ const ChangePassword = () => {
             {/* New password */}
             <PasswordField
               id="newPassword"
-              label="Mật khẩu mới"
-              placeholder="Nhập mật khẩu mới"
+              label={t("changePassword.newLabel")}
+              placeholder={t("changePassword.newPlaceholder")}
               value={newPassword}
               show={showNew}
               onChange={setNewPassword}
@@ -305,7 +300,7 @@ const ChangePassword = () => {
               <div className="space-y-3 rounded-lg bg-gray-50 p-3 sm:p-4">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className="text-xs font-medium text-gray-600">
-                    Độ mạnh mật khẩu
+                    {t("changePassword.strengthTitle")}
                   </span>
 
                   <span
@@ -341,8 +336,8 @@ const ChangePassword = () => {
             {/* Confirm password */}
             <PasswordField
               id="confirmPassword"
-              label="Xác nhận mật khẩu mới"
-              placeholder="Nhập lại mật khẩu mới"
+              label={t("changePassword.confirmLabel")}
+              placeholder={t("changePassword.confirmPlaceholder")}
               value={confirmPassword}
               show={showConfirm}
               onChange={setConfirmPassword}
@@ -362,8 +357,8 @@ const ChangePassword = () => {
                 )}
 
                 {passwordsMatch
-                  ? "Mật khẩu xác nhận trùng khớp."
-                  : "Mật khẩu xác nhận không khớp."}
+                  ? t("changePassword.passwordsMatch")
+                  : t("changePassword.passwordsMismatch")}
               </div>
             )}
 
@@ -399,12 +394,12 @@ const ChangePassword = () => {
                 {isSaving ? (
                   <>
                     <Loader2 size={17} className="animate-spin" />
-                    Đang cập nhật...
+                    {t("changePassword.submitting")}
                   </>
                 ) : (
                   <>
                     <ShieldCheck size={17} />
-                    Đổi mật khẩu
+                    {t("changePassword.submit")}
                   </>
                 )}
               </button>
@@ -418,7 +413,7 @@ const ChangePassword = () => {
             <div className="flex items-center gap-2">
               <ShieldCheck size={19} className="shrink-0 text-green-600" />
               <h3 className="text-sm font-semibold text-gray-800">
-                Mẹo bảo mật
+                {t("changePassword.tips.title")}
               </h3>
             </div>
 
@@ -429,10 +424,10 @@ const ChangePassword = () => {
                 </div>
                 <div className="min-w-0">
                   <p className="text-xs font-semibold text-gray-700">
-                    Sử dụng mật khẩu mạnh
+                    {t("changePassword.tips.strongTitle")}
                   </p>
                   <p className="mt-1 text-xs leading-5 text-gray-500">
-                    Kết hợp chữ hoa, chữ thường, số và ký tự đặc biệt.
+                    {t("changePassword.tips.strongDesc")}
                   </p>
                 </div>
               </div>
@@ -443,10 +438,10 @@ const ChangePassword = () => {
                 </div>
                 <div className="min-w-0">
                   <p className="text-xs font-semibold text-gray-700">
-                    Không sử dụng lại mật khẩu
+                    {t("changePassword.tips.reuseTitle")}
                   </p>
                   <p className="mt-1 text-xs leading-5 text-gray-500">
-                    Hạn chế sử dụng cùng một mật khẩu trên nhiều nền tảng.
+                    {t("changePassword.tips.reuseDesc")}
                   </p>
                 </div>
               </div>
@@ -457,10 +452,10 @@ const ChangePassword = () => {
                 </div>
                 <div className="min-w-0">
                   <p className="text-xs font-semibold text-gray-700">
-                    Thay đổi định kỳ
+                    {t("changePassword.tips.periodicTitle")}
                   </p>
                   <p className="mt-1 text-xs leading-5 text-gray-500">
-                    Cập nhật mật khẩu khi nghi ngờ tài khoản bị truy cập trái phép.
+                    {t("changePassword.tips.periodicDesc")}
                   </p>
                 </div>
               </div>
@@ -470,7 +465,7 @@ const ChangePassword = () => {
           <div className="flex items-start gap-3 rounded-xl border border-blue-100 bg-blue-50 p-4">
             <Info size={18} className="mt-0.5 shrink-0 text-blue-600" />
             <p className="text-xs leading-5 text-blue-700">
-              Không chia sẻ mật khẩu hoặc mã xác thực của bạn với bất kỳ ai.
+              {t("changePassword.tips.notice")}
             </p>
           </div>
         </aside>

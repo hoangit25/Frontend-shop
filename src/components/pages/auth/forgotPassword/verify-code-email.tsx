@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
 
 interface EmailVerificationProps {
   email?: string;
@@ -16,6 +17,7 @@ export default function EmailVerification({
   onResend,
   onBack,
 }: EmailVerificationProps) {
+  const { t } = useTranslation("auth");
   const [otp, setOtp] = useState<string[]>(Array(OTP_LENGTH).fill(""));
   const [remainingTime, setRemainingTime] = useState(OTP_EXPIRES_IN);
   const [isExpired, setIsExpired] = useState(false);
@@ -116,7 +118,7 @@ export default function EmailVerification({
       if (err instanceof Error) {
         setErrorMessage(err.message);
       } else {
-        setErrorMessage("Mã xác thực không hợp lệ hoặc đã hết hạn.");
+        setErrorMessage(t("verifyOtp.invalidOtp"));
       }
     } finally {
       setLoading(false);
@@ -141,14 +143,14 @@ export default function EmailVerification({
         {/* Heading */}
         <div className="mb-8 sm:mb-10">
           <h1 className="text-2xl sm:text-[26px] font-bold text-gray-900 mb-3">
-            Check your email
+            {t("verifyOtp.title")}
           </h1>
 
           <p className="text-sm sm:text-[15px] text-[#8e8e8e] leading-relaxed break-words">
-            We sent a verification code to{" "}
+            {t("verifyOtp.sentTo")}{" "}
             <span className="font-semibold text-gray-800">{email}</span>
             <br />
-            Enter the 6-digit code mentioned in the email.
+            {t("verifyOtp.instruction")}
           </p>
         </div>
 
@@ -166,7 +168,7 @@ export default function EmailVerification({
               maxLength={1}
               value={digit}
               disabled={isExpired}
-              aria-label={`OTP digit ${index + 1}`}
+              aria-label={t("verifyOtp.digitAria", { index: index + 1 })}
               onChange={(e) => handleChange(e.target.value, index)}
               onKeyDown={(e) => handleKeyDown(e, index)}
               onPaste={handlePaste}
@@ -198,7 +200,7 @@ export default function EmailVerification({
         {/* Countdown */}
         <div className="flex items-center justify-center gap-2 mb-8">
           <span className="text-sm text-gray-500">
-            {isExpired ? "Code expired" : "Code expires in"}
+            {isExpired ? t("verifyOtp.expired") : t("verifyOtp.expiresIn")}
           </span>
 
           <span
@@ -230,12 +232,12 @@ export default function EmailVerification({
             }
           `}
         >
-          {loading ? "Verifying..." : "Verify Code"}
+          {loading ? t("verifyOtp.verifying") : t("verifyOtp.verifyButton")}
         </button>
 
         {/* Resend Email */}
         <div className="mt-8 text-center text-sm sm:text-[15px] text-[#8e8e8e]">
-          <span>Haven't got the email yet? </span>
+          <span>{t("verifyOtp.notReceived")}</span>
 
           <button
             type="button"
@@ -251,13 +253,13 @@ export default function EmailVerification({
               }
             `}
           >
-            Resend email
+            {t("verifyOtp.resend")}
           </button>
         </div>
 
         {isExpired && (
           <p className="mt-4 text-center text-sm text-red-500">
-            Your verification code has expired. Please request a new code.
+            {t("verifyOtp.expiredMessage")}
           </p>
         )}
 
@@ -269,7 +271,7 @@ export default function EmailVerification({
               onClick={onBack}
               className="text-sm text-gray-500 hover:text-[#F15A24] transition-colors"
             >
-              ← Thay đổi email khác
+              {t("verifyOtp.backToEmail")}
             </button>
           </div>
         )}

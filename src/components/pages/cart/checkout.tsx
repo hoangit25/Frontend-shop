@@ -1,5 +1,7 @@
 import { useMemo, useState, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import { useTranslation } from "react-i18next";
+import type { TFunction } from "i18next";
 import { useQueryClient } from "@tanstack/react-query";
 import {
   ArrowLeft,
@@ -39,12 +41,12 @@ type PaymentMethod = "COD" | "VNPAY";
 const formatPrice = (price: number = 0) =>
   `₫${Math.round(price).toLocaleString("vi-VN")}`;
 
-const getVariationText = (item: CartItem) => {
+const getVariationText = (item: CartItem, t: TFunction<"cart">) => {
   const v = typeof item.variantId === "object" ? (item.variantId as any) : null;
   if (v && (v.color || v.size)) {
     const parts: string[] = [];
-    if (v.color) parts.push(`Màu: ${v.color}`);
-    if (v.size) parts.push(`Size: ${v.size}`);
+    if (v.color) parts.push(t("cart.variation.color", { color: v.color }));
+    if (v.size) parts.push(t("cart.variation.size", { size: v.size }));
     return parts.join(", ");
   }
   if (item.attributes && Object.keys(item.attributes).length > 0) {
@@ -52,7 +54,7 @@ const getVariationText = (item: CartItem) => {
       .map(([k, val]) => `${k}: ${val}`)
       .join(", ");
   }
-  return item.sku ? `SKU: ${item.sku}` : "";
+  return item.sku ? t("cart.variation.sku", { sku: item.sku }) : "";
 };
 
 const getItemImage = (item: CartItem) => {
@@ -68,6 +70,7 @@ const getItemImage = (item: CartItem) => {
 };
 
 export default function CheckoutPage() {
+  const { t } = useTranslation("cart");
   const navigate = useNavigate();
   const queryClient = useQueryClient();
   const user = useAuthStore((state) => state.user);
@@ -209,7 +212,7 @@ export default function CheckoutPage() {
 
     // Validation cơ bản phía client
     if (!form.fullName.trim() || !form.phone.trim() || !form.address.trim() || !form.city.trim()) {
-      setErrorMessage("Vui lòng điền đầy đủ các thông tin giao hàng bắt buộc.");
+      setErrorMessage(t("checkout.errors.requiredFields"));
       return;
     }
 
@@ -244,7 +247,7 @@ export default function CheckoutPage() {
       // request.ts unwrap response.data → orderRes = { success, message, data: Order }
       const createdOrder = orderRes.data;
       if (!createdOrder || !createdOrder._id) {
-        throw new Error("Không nhận được thông tin đơn hàng từ hệ thống.");
+        throw new Error(t("checkout.errors.noOrder"));
       }
 
       // Xoá cache giỏ hàng TanStack Query vì các item đã được mua
@@ -267,7 +270,7 @@ export default function CheckoutPage() {
           window.location.href = paymentUrl;
           return;
         } else {
-          throw new Error("Không thể tạo liên kết thanh toán VNPay.");
+          throw new Error(t("checkout.errors.noPaymentUrl"));
         }
       } else {
         // COD: Chuyển hướng tới trang chi tiết đơn hàng
@@ -277,11 +280,11 @@ export default function CheckoutPage() {
       console.error("Lỗi đặt hàng:", error);
       const serverMsg = error?.response?.data?.message;
       const statusCode = error?.response?.status;
-      let userMsg = serverMsg || error?.message || "Đã xảy ra lỗi khi tạo đơn hàng. Vui lòng thử lại.";
+      let userMsg = serverMsg || error?.message || t("checkout.errors.orderFailed");
       if (statusCode === 404) {
-        userMsg = "API đặt hàng chưa được kích hoạt. Vui lòng kiểm tra Backend đã deploy phiên bản mới nhất.";
+        userMsg = t("checkout.errors.apiNotReady");
       } else if (!error?.response && error?.message?.includes("Network")) {
-        userMsg = "Không thể kết nối đến máy chủ. Vui lòng kiểm tra kết nối mạng hoặc Backend URL.";
+        userMsg = t("checkout.errors.networkError");
       }
       setErrorMessage(userMsg);
     } finally {
@@ -301,8 +304,8 @@ export default function CheckoutPage() {
           className="inline-flex items-center gap-2 text-sm font-medium text-gray-600 transition hover:text-[#ee4d2d]"
         >
           <ArrowLeft className="h-4 w-4" />
-          <span className="hidden sm:inline">Quay lại Giỏ hàng</span>
-          <span className="sm:hidden">Giỏ hàng</span>
+          <span className="hidden sm:inline">{t("checkout.backToCart")}</span>
+          <span className="sm:hidden">{t("checkout.cartShort")}</span>
         </Link>
 
         <Link to="/" className="flex items-center gap-2">
@@ -316,18 +319,18 @@ export default function CheckoutPage() {
 
         <div className="flex items-center gap-1.5 text-xs font-medium text-emerald-600 sm:text-sm">
           <ShieldCheck className="h-4 w-4" />
-          <span className="hidden sm:inline">Bảo mật chuẩn VNPay 256-bit</span>
-          <span className="sm:hidden">Bảo mật</span>
+          <span className="hidden sm:inline">{t("checkout.securityFull")}</span>
+          <span className="sm:hidden">{t("checkout.securityShort")}</span>
         </div>
       </header>
 
       {/* Page Title */}
       <div className="mx-auto mb-8 max-w-7xl">
         <h1 className="text-2xl font-bold tracking-tight text-gray-900 sm:text-3xl">
-          Tiến hành thanh toán
+          {t("checkout.title")}
         </h1>
         <p className="mt-1 text-sm text-gray-500">
-          Vui lòng kiểm tra địa chỉ giao hàng và danh sách sản phẩm trước khi xác nhận.
+          {t("checkout.subtitle")}
         </p>
       </div>
 
@@ -353,15 +356,15 @@ export default function CheckoutPage() {
                   <Truck className="h-5 w-5" />
                 </span>
                 <h2 className="text-lg font-bold text-gray-900 sm:text-xl">
-                  Thông tin nhận hàng
+                  {t("checkout.shipping.title")}
                 </h2>
               </div>
               <p className="mt-1 text-xs text-gray-500">
-                Nhập đầy đủ thông tin để đơn hàng được giao chính xác nhất.
+                {t("checkout.shipping.subtitle")}
               </p>
             </div>
             <span className="hidden rounded-full bg-orange-50 px-3 py-1 text-xs font-semibold text-[#ee4d2d] sm:block">
-              Bước 1/2
+              {t("checkout.shipping.step")}
             </span>
           </div>
 
@@ -374,14 +377,14 @@ export default function CheckoutPage() {
                 htmlFor="fullName"
                 className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-gray-700"
               >
-                Họ và tên người nhận <span className="text-red-500">*</span>
+                {t("checkout.shipping.fullNameLabel")} <span className="text-red-500">*</span>
               </label>
               <input
                 id="fullName"
                 name="fullName"
                 type="text"
                 autoComplete="name"
-                placeholder="Ví dụ: Nguyễn Văn A"
+                placeholder={t("checkout.shipping.fullNamePlaceholder")}
                 value={form.fullName}
                 onChange={handleChange}
                 required
@@ -395,14 +398,14 @@ export default function CheckoutPage() {
                   htmlFor="email"
                   className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-gray-700"
                 >
-                  Email nhận thông báo <span className="text-red-500">*</span>
+                  {t("checkout.shipping.emailLabel")} <span className="text-red-500">*</span>
                 </label>
                 <input
                   id="email"
                   name="email"
                   type="email"
                   autoComplete="email"
-                  placeholder="name@example.com"
+                  placeholder={t("checkout.shipping.emailPlaceholder")}
                   value={form.email}
                   onChange={handleChange}
                   required
@@ -415,14 +418,14 @@ export default function CheckoutPage() {
                   htmlFor="phone"
                   className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-gray-700"
                 >
-                  Số điện thoại <span className="text-red-500">*</span>
+                  {t("checkout.shipping.phoneLabel")} <span className="text-red-500">*</span>
                 </label>
                 <input
                   id="phone"
                   name="phone"
                   type="tel"
                   autoComplete="tel"
-                  placeholder="0912 345 678"
+                  placeholder={t("checkout.shipping.phonePlaceholder")}
                   value={form.phone}
                   onChange={handleChange}
                   required
@@ -436,14 +439,14 @@ export default function CheckoutPage() {
                 htmlFor="address"
                 className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-gray-700"
               >
-                Địa chỉ chi tiết <span className="text-red-500">*</span>
+                {t("checkout.shipping.addressLabel")} <span className="text-red-500">*</span>
               </label>
               <input
                 id="address"
                 name="address"
                 type="text"
                 autoComplete="street-address"
-                placeholder="Số nhà, tên ngõ, đường, phường/xã..."
+                placeholder={t("checkout.shipping.addressPlaceholder")}
                 value={form.address}
                 onChange={handleChange}
                 required
@@ -457,13 +460,13 @@ export default function CheckoutPage() {
                   htmlFor="city"
                   className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-gray-700"
                 >
-                  Tỉnh / Thành phố <span className="text-red-500">*</span>
+                  {t("checkout.shipping.cityLabel")} <span className="text-red-500">*</span>
                 </label>
                 <input
                   id="city"
                   name="city"
                   type="text"
-                  placeholder="Ví dụ: Hà Nội, TP.HCM..."
+                  placeholder={t("checkout.shipping.cityPlaceholder")}
                   value={form.city}
                   onChange={handleChange}
                   required
@@ -476,13 +479,13 @@ export default function CheckoutPage() {
                   htmlFor="postalCode"
                   className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-gray-700"
                 >
-                  Mã bưu điện (Tùy chọn)
+                  {t("checkout.shipping.postalCodeLabel")}
                 </label>
                 <input
                   id="postalCode"
                   name="postalCode"
                   type="text"
-                  placeholder="Ví dụ: 700000"
+                  placeholder={t("checkout.shipping.postalCodePlaceholder")}
                   value={form.postalCode}
                   onChange={handleChange}
                   className={inputClass}
@@ -495,13 +498,13 @@ export default function CheckoutPage() {
                 htmlFor="note"
                 className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-gray-700"
               >
-                Ghi chú cho shipper (Tùy chọn)
+                {t("checkout.shipping.noteLabel")}
               </label>
               <input
                 id="note"
                 name="note"
                 type="text"
-                placeholder="Giao giờ hành chính, gọi trước khi giao..."
+                placeholder={t("checkout.shipping.notePlaceholder")}
                 value={form.note || ""}
                 onChange={handleChange}
                 className={inputClass}
@@ -517,11 +520,11 @@ export default function CheckoutPage() {
                   <CreditCard className="h-4 w-4" />
                 </span>
                 <h3 className="text-base font-bold text-gray-900">
-                  Phương thức thanh toán
+                  {t("checkout.payment.title")}
                 </h3>
               </div>
               <p className="mt-1 text-xs text-gray-500">
-                Chọn hình thức thanh toán thuận tiện nhất với bạn.
+                {t("checkout.payment.subtitle")}
               </p>
             </div>
 
@@ -552,7 +555,7 @@ export default function CheckoutPage() {
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-2">
                       <p className="text-sm font-semibold text-gray-900">
-                        Cổng thanh toán trực tuyến VNPay
+                        {t("checkout.payment.vnpayTitle")}
                       </p>
                       <span className="rounded bg-blue-100 px-1.5 py-0.5 text-[10px] font-bold text-blue-700">
                         Sandbox
@@ -560,7 +563,7 @@ export default function CheckoutPage() {
                     </div>
 
                     <p className="text-xs text-gray-500 mt-0.5">
-                      Hỗ trợ VNPAY-QR, Thẻ ATM nội địa (NCB, VCB,...), Thẻ Quốc tế (Visa, Master).
+                      {t("checkout.payment.vnpayDesc")}
                     </p>
                   </div>
 
@@ -594,7 +597,7 @@ export default function CheckoutPage() {
                     className="ml-auto inline-flex items-center gap-1 text-[11px] font-semibold text-blue-600 hover:underline"
                   >
                     <Info className="h-3 w-3" />
-                    {showSandboxCard ? "Ẩn thẻ test" : "Xem thông tin thẻ test"}
+                    {showSandboxCard ? t("checkout.payment.hideTestCard") : t("checkout.payment.showTestCard")}
                   </button>
                 </div>
 
@@ -602,15 +605,15 @@ export default function CheckoutPage() {
                 {showSandboxCard && (
                   <div className="mt-3 ml-7.5 rounded-xl border border-blue-200 bg-blue-50/80 p-3 text-xs text-blue-900">
                     <p className="font-bold text-blue-950 mb-1.5">
-                      💳 Thông tin thẻ thanh toán thử nghiệm (VNPay Sandbox):
+                      {t("checkout.payment.testCardTitle")}
                     </p>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px]">
                       <div className="flex items-center justify-between bg-white px-2.5 py-1.5 rounded border border-blue-100">
-                        <span>Ngân hàng: <strong>NCB</strong></span>
+                        <span>{t("checkout.payment.bank")} <strong>NCB</strong></span>
                       </div>
 
                       <div className="flex items-center justify-between bg-white px-2.5 py-1.5 rounded border border-blue-100">
-                        <span>Số thẻ: <strong>9704198526191432198</strong></span>
+                        <span>{t("checkout.payment.cardNumber")} <strong>9704198526191432198</strong></span>
                         <button
                           type="button"
                           onClick={() => copyToClipboard("9704198526191432198", "card")}
@@ -621,7 +624,7 @@ export default function CheckoutPage() {
                       </div>
 
                       <div className="flex items-center justify-between bg-white px-2.5 py-1.5 rounded border border-blue-100">
-                        <span>Tên chủ thẻ: <strong>NGUYEN VAN A</strong></span>
+                        <span>{t("checkout.payment.cardHolder")} <strong>NGUYEN VAN A</strong></span>
                         <button
                           type="button"
                           onClick={() => copyToClipboard("NGUYEN VAN A", "name")}
@@ -632,7 +635,7 @@ export default function CheckoutPage() {
                       </div>
 
                       <div className="flex items-center justify-between bg-white px-2.5 py-1.5 rounded border border-blue-100">
-                        <span>Ngày phát hành: <strong>07/15</strong> | OTP: <strong>123456</strong></span>
+                        <span>{t("checkout.payment.issueDateOtp")}</span>
                         <button
                           type="button"
                           onClick={() => copyToClipboard("123456", "otp")}
@@ -667,10 +670,10 @@ export default function CheckoutPage() {
                 </div>
                 <div className="min-w-0 flex-1">
                   <p className="text-sm font-semibold text-gray-900">
-                    Thanh toán khi nhận hàng (COD)
+                    {t("checkout.payment.codTitle")}
                   </p>
                   <p className="text-xs text-gray-500">
-                    Kiểm tra hàng và thanh toán tiền mặt trực tiếp cho nhân viên giao hàng.
+                    {t("checkout.payment.codDesc")}
                   </p>
                 </div>
                 {paymentMethod === "COD" && (
@@ -690,7 +693,7 @@ export default function CheckoutPage() {
                 className="h-4 w-4 rounded border-gray-300 accent-[#ee4d2d]"
               />
               <span className="text-xs text-gray-600 select-none">
-                Lưu địa chỉ này cho các lần mua sắm tiếp theo
+                {t("checkout.saveAddress")}
               </span>
             </label>
           </div>
@@ -706,16 +709,16 @@ export default function CheckoutPage() {
               </span>
               <div>
                 <h2 className="text-lg font-bold text-gray-900">
-                  Tóm tắt đơn hàng
+                  {t("checkout.summary.title")}
                 </h2>
                 <p className="text-xs text-gray-500">
-                  Kiểm tra lại sản phẩm và số tiền cần thanh toán
+                  {t("checkout.summary.subtitle")}
                 </p>
               </div>
             </div>
 
             <span className="rounded-full bg-orange-50 px-2.5 py-1 text-xs font-bold text-[#ee4d2d]">
-              {totalQuantity} món ({checkoutItems.length} SP)
+              {t("checkout.summary.countBadge", { qty: totalQuantity, items: checkoutItems.length })}
             </span>
           </div>
 
@@ -725,15 +728,11 @@ export default function CheckoutPage() {
             <div>
               {isFreeShipping ? (
                 <span className="font-semibold text-emerald-700">
-                  🎉 Đơn hàng đã đạt điều kiện Miễn phí vận chuyển!
+                  {t("checkout.summary.freeShipAchieved")}
                 </span>
               ) : (
                 <span>
-                  Mua thêm{" "}
-                  <strong className="text-[#ee4d2d]">
-                    {formatPrice(500000 - subtotal)}
-                  </strong>{" "}
-                  để được <strong>Freeship</strong> toàn quốc (đơn từ 500.000đ).
+                  {t("checkout.summary.freeShipRemaining", { amount: formatPrice(500000 - subtotal) })}
                 </span>
               )}
             </div>
@@ -745,11 +744,11 @@ export default function CheckoutPage() {
           <div className="mb-6">
             <div className="mb-3 flex items-center justify-between">
               <h3 className="text-xs font-bold uppercase tracking-wider text-gray-700">
-                Sản phẩm trong giỏ ({checkoutItems.length})
+                {t("checkout.summary.cartItems", { count: checkoutItems.length })}
               </h3>
               {checkoutItems.length > 3 && (
                 <span className="text-[11px] text-gray-400">
-                  ↓ Cuộn để xem thêm
+                  {t("checkout.summary.scrollMore")}
                 </span>
               )}
             </div>
@@ -757,13 +756,13 @@ export default function CheckoutPage() {
             {isLoading ? (
               <div className="flex items-center justify-center py-12 text-gray-400">
                 <Loader2 className="h-6 w-6 animate-spin text-[#ee4d2d]" />
-                <span className="ml-2 text-sm">Đang tải sản phẩm...</span>
+                <span className="ml-2 text-sm">{t("checkout.summary.loading")}</span>
               </div>
             ) : checkoutItems.length > 0 ? (
               <div className="max-h-[360px] sm:max-h-[400px] overflow-y-auto pr-1 sm:pr-2 space-y-4 divide-y divide-gray-100/90 [scrollbar-width:thin] [scrollbar-color:#cbd5e1_transparent] [&::-webkit-scrollbar]:w-1.5 [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-gray-300 hover:[&::-webkit-scrollbar-thumb]:bg-gray-400">
                 {checkoutItems.map((item) => {
                   const imageSrc = getItemImage(item);
-                  const variation = getVariationText(item);
+                  const variation = getVariationText(item, t);
                   const p =
                     typeof item.productId === "object" ? item.productId : null;
                   const v =
@@ -829,7 +828,7 @@ export default function CheckoutPage() {
                                 item.quantity <= 1 ||
                                 updateCartItemMutation.isPending
                               }
-                              aria-label="Giảm số lượng"
+                              aria-label={t("checkout.summary.decreaseQtyAria")}
                               className="flex h-full w-7 items-center justify-center text-gray-500 transition hover:bg-gray-100 active:bg-gray-200 disabled:cursor-not-allowed disabled:opacity-30"
                             >
                               <Minus className="h-3 w-3" />
@@ -846,7 +845,7 @@ export default function CheckoutPage() {
                                 item.quantity >= maxStock ||
                                 updateCartItemMutation.isPending
                               }
-                              aria-label="Tăng số lượng"
+                              aria-label={t("checkout.summary.increaseQtyAria")}
                               className="flex h-full w-7 items-center justify-center text-gray-500 transition hover:bg-gray-100 active:bg-gray-200 disabled:cursor-not-allowed disabled:opacity-30"
                             >
                               <Plus className="h-3 w-3" />
@@ -854,7 +853,7 @@ export default function CheckoutPage() {
                           </div>
 
                           <div className="text-xs">
-                            <span className="text-gray-400">Thành tiền: </span>
+                            <span className="text-gray-400">{t("checkout.summary.lineTotal")} </span>
                             <span className="font-bold text-[#ee4d2d]">
                               {formatPrice(item.price * item.quantity)}
                             </span>
@@ -869,16 +868,16 @@ export default function CheckoutPage() {
               <div className="rounded-xl border border-dashed border-gray-200 bg-gray-50/70 p-6 text-center">
                 <AlertCircle className="mx-auto h-8 w-8 text-gray-400" />
                 <p className="mt-2 text-sm font-semibold text-gray-800">
-                  Giỏ hàng của bạn đang trống
+                  {t("checkout.summary.emptyTitle")}
                 </p>
                 <p className="mt-1 text-xs text-gray-500">
-                  Vui lòng thêm sản phẩm vào giỏ hàng trước khi thanh toán.
+                  {t("checkout.summary.emptyDesc")}
                 </p>
                 <Link
                   to="/"
                   className="mt-4 inline-flex items-center justify-center rounded-xl bg-gray-900 px-4 py-2 text-xs font-semibold text-white hover:bg-black"
                 >
-                  Tiếp tục mua sắm
+                  {t("checkout.summary.continueShopping")}
                 </Link>
               </div>
             )}
@@ -887,13 +886,13 @@ export default function CheckoutPage() {
           {/* ================= TÍNH TIỀN CẦN THANH TOÁN ================= */}
           <div className="space-y-3 border-t border-gray-100 pt-5">
             <h3 className="text-xs font-bold uppercase tracking-wider text-gray-700">
-              Chi tiết thanh toán
+              {t("checkout.summary.paymentDetails")}
             </h3>
 
             {/* Tạm tính */}
             <div className="flex items-center justify-between text-sm">
               <span className="text-gray-500">
-                Tạm tính ({totalQuantity} món)
+                {t("checkout.summary.subtotal", { count: totalQuantity })}
               </span>
               <span className="font-medium text-gray-900">
                 {formatPrice(subtotal)}
@@ -904,7 +903,7 @@ export default function CheckoutPage() {
             {discount > 0 && (
               <div className="flex items-center justify-between text-sm">
                 <span className="flex items-center gap-1.5 text-gray-500">
-                  <span>Giảm giá / Voucher</span>
+                  <span>{t("checkout.summary.discount")}</span>
                   {cart?.appliedCoupon && (
                     <span className="rounded bg-orange-100 px-1.5 py-0.2 text-[10px] font-bold text-[#ee4d2d]">
                       {cart.appliedCoupon.code}
@@ -919,10 +918,10 @@ export default function CheckoutPage() {
 
             {/* Phí vận chuyển */}
             <div className="flex items-center justify-between text-sm">
-              <span className="text-gray-500">Phí vận chuyển</span>
+              <span className="text-gray-500">{t("checkout.summary.shippingFee")}</span>
               {shippingFee === 0 ? (
                 <span className="font-semibold text-emerald-600">
-                  Miễn phí
+                  {t("checkout.summary.free")}
                 </span>
               ) : (
                 <span className="font-medium text-gray-900">
@@ -936,10 +935,10 @@ export default function CheckoutPage() {
           <div className="mt-5 flex items-baseline justify-between border-t border-dashed border-gray-200 pt-5">
             <div>
               <p className="text-sm font-bold text-gray-900 sm:text-base">
-                Tổng thanh toán
+                {t("checkout.summary.total")}
               </p>
               <p className="text-[11px] text-gray-400">
-                (Đã bao gồm VAT và các loại phí)
+                {t("checkout.summary.vatIncluded")}
               </p>
             </div>
 
@@ -962,20 +961,20 @@ export default function CheckoutPage() {
                   <Loader2 className="h-4 w-4 animate-spin" />
                   <span>
                     {paymentMethod === "VNPAY"
-                      ? "Đang chuyển sang cổng VNPay Sandbox..."
-                      : "Đang xử lý tạo đơn hàng..."}
+                      ? t("checkout.summary.submittingVnpay")
+                      : t("checkout.summary.submittingCod")}
                   </span>
                 </>
               ) : paymentMethod === "VNPAY" ? (
-                <span>Thanh toán ngay qua VNPay</span>
+                <span>{t("checkout.summary.payVnpay")}</span>
               ) : (
-                <span>Xác nhận Đặt hàng (COD)</span>
+                <span>{t("checkout.summary.confirmCod")}</span>
               )}
             </button>
 
             <div className="mt-3.5 flex items-center justify-center gap-1.5 text-center text-[11px] text-gray-400">
               <ShieldCheck className="h-4 w-4 text-emerald-600" />
-              <span>Giao dịch bảo mật 100% với cổng thanh toán VNPay</span>
+              <span>{t("checkout.summary.securityNote")}</span>
             </div>
           </div>
         </section>
@@ -984,7 +983,7 @@ export default function CheckoutPage() {
       {/* Footer */}
       <footer className="mx-auto mt-12 max-w-7xl border-t border-gray-200 py-6 text-center">
         <p className="text-xs text-gray-400">
-          © {new Date().getFullYear()} SHOP.VN. Mọi quyền được bảo lưu.
+          {t("checkout.footerCopyright", { year: new Date().getFullYear() })}
         </p>
       </footer>
     </div>

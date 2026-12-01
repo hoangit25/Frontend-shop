@@ -1,12 +1,17 @@
 
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import { NavLink, Link, useNavigate } from "react-router-dom";
 import { useAuthStore } from "../store/auth-store";
 import { http } from "../utils/axios-config";
 import { useCart } from "../hooks/cart";
+import LanguageSwitcher from "../utils/LanguageSwitcher";
 
 export default function Navbar() {
   const navigate = useNavigate();
+  const { t } = useTranslation("common");
+
+
   const user = useAuthStore((state) => state.user);
   const accessToken = useAuthStore((state) => state.accessToken);
   const clearAuth = useAuthStore((state) => state.clearAuth);
@@ -28,7 +33,11 @@ export default function Navbar() {
     setIsLoggingOut(true);
 
     try {
-      await http.post("/auth/logout");
+      const refreshToken = localStorage.getItem("refresh_token");
+      await http.post(
+        "/auth/logout",
+        refreshToken ? { refreshToken } : undefined
+      );
     } catch {
       // End local session even if server logout fails.
     } finally {
@@ -45,30 +54,21 @@ export default function Navbar() {
         {/* Top navigation - Desktop */}
         <div className="hidden md:flex justify-between items-center py-2 text-xs">
           <div className="flex items-center gap-4">
-            <NavLink to="#">Download</NavLink>
-            <span className="opacity-30">|</span>
             <div className="flex items-center gap-2">
-              <span>Follow us on</span>
+              <span>{t("followUsOn")}</span>
               <i className="fab fa-facebook" />
               <i className="fab fa-instagram" />
             </div>
           </div>
 
           <div className="flex items-center gap-4">
-            <NavLink to="#">
-              <i className="far fa-bell mr-1" />
-              Notifications
-            </NavLink>
-
-            <NavLink to="#">
+            <NavLink to="/help">
               <i className="far fa-question-circle mr-1" />
-              Help
+              {t("help")}
             </NavLink>
 
-            <span>
-              <i className="fas fa-globe mr-1" />
-              English
-            </span>
+            {/* Language Switcher */}
+            <LanguageSwitcher />
 
             {isLoggedIn ? (
               <>
@@ -76,10 +76,12 @@ export default function Navbar() {
                   type="button"
                   onClick={handleProfileNavigation}
                   className="font-bold truncate max-w-36 hover:underline flex items-center bg-transparent border-none text-white cursor-pointer p-0 text-xs"
-                  title="Thông tin cá nhân"
+                  title={t("navbar.profileTitle")}
                 >
                   <i className="far fa-user mr-1" />
-                  <span className="truncate">{user?.fullName || "Tài khoản"}</span>
+                  <span className="truncate">
+                    {user?.fullName || t("account")}
+                  </span>
                 </button>
 
                 <button
@@ -88,7 +90,7 @@ export default function Navbar() {
                   disabled={isLoggingOut}
                   className="font-bold hover:opacity-80"
                 >
-                  {isLoggingOut ? "Logging out..." : "Logout"}
+                  {isLoggingOut ? t("loggingOut") : t("logout")}
                 </button>
               </>
             ) : (
@@ -97,17 +99,17 @@ export default function Navbar() {
                   type="button"
                   onClick={handleProfileNavigation}
                   className="font-bold hover:underline flex items-center gap-1 bg-transparent border-none text-white cursor-pointer p-0 text-xs opacity-90 hover:opacity-100"
-                  title="Đăng nhập tài khoản"
+                  title={t("navbar.loginTitle")}
                 >
                   <i className="far fa-user mr-1" />
-                  <span>Tài khoản</span>
+                  <span>{t("account")}</span>
                 </button>
                 <span className="opacity-30">|</span>
                 <NavLink to="/register" className="font-bold">
-                  Sign Up
+                  {t("signUp")}
                 </NavLink>
                 <NavLink to="/login" className="font-bold">
-                  Login
+                  {t("login")}
                 </NavLink>
               </>
             )}
@@ -143,13 +145,13 @@ export default function Navbar() {
               <input
                 name="keyword"
                 type="search"
-                placeholder="Tìm kiếm sản phẩm..."
+                placeholder={t("navbar.searchPlaceholder")}
                 className="flex-1 min-w-0 px-3 py-2 text-black outline-none text-xs sm:text-sm"
               />
 
               <button
                 type="submit"
-                aria-label="Search"
+                aria-label={t("navbar.searchAria")}
                 className="shop-orange px-4 sm:px-6 py-2 rounded-sm"
               >
                 <i className="fas fa-search" />
@@ -160,7 +162,7 @@ export default function Navbar() {
           {/* Cart with live Badge */}
           <Link
             to="/cart"
-            aria-label="Giỏ hàng"
+            aria-label={t("navbar.cartAria")}
             className="relative ml-auto sm:ml-0 px-2 sm:px-4 flex items-center hover:opacity-90 transition-opacity"
           >
             <i className="fas fa-shopping-cart text-xl sm:text-2xl" />
@@ -182,7 +184,7 @@ export default function Navbar() {
                 className="truncate max-w-[60%] hover:underline flex items-center gap-1 text-white bg-transparent border-none p-0 text-xs font-medium cursor-pointer"
               >
                 <i className="far fa-user mr-1" />
-                <span className="truncate">{user?.fullName || "Tài khoản"}</span>
+                <span className="truncate">{user?.fullName || t("account")}</span>
               </button>
 
               <button
@@ -190,7 +192,7 @@ export default function Navbar() {
                 disabled={isLoggingOut}
                 className="font-bold"
               >
-                {isLoggingOut ? "Đang đăng xuất..." : "Đăng xuất"}
+                {isLoggingOut ? t("loggingOut") : t("logout")}
               </button>
             </>
           ) : (
@@ -201,10 +203,10 @@ export default function Navbar() {
                 className="hover:underline flex items-center gap-1 text-white bg-transparent border-none p-0 text-xs font-medium cursor-pointer"
               >
                 <i className="far fa-user mr-1" />
-                <span>Tài khoản</span>
+                <span>{t("account")}</span>
               </button>
-              <NavLink to="/register">Đăng ký</NavLink>
-              <NavLink to="/login">Đăng nhập</NavLink>
+              <NavLink to="/register">{t("signUp")}</NavLink>
+              <NavLink to="/login">{t("login")}</NavLink>
             </div>
           )}
         </div>

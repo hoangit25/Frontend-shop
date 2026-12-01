@@ -1,5 +1,6 @@
 import { useState, useRef, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import { useQueryClient } from "@tanstack/react-query";
 import {
   useCart,
@@ -137,6 +138,7 @@ function QuantityControl({
 
 // ── Main Cart Page Component ──
 export default function CartPage() {
+  const { t } = useTranslation("cart");
   const navigate = useNavigate();
   const queryClient = useQueryClient();
   const accessToken = useAuthStore((state) => state.accessToken);
@@ -335,8 +337,8 @@ export default function CartPage() {
     const v = item.variantId as any;
     if (v && (v.color || v.size)) {
       const parts = [];
-      if (v.color) parts.push(`Màu: ${v.color}`);
-      if (v.size) parts.push(`Size: ${v.size}`);
+      if (v.color) parts.push(t("cart.variation.color", { color: v.color }));
+      if (v.size) parts.push(t("cart.variation.size", { size: v.size }));
       return parts.join(", ");
     }
     if (item.attributes && Object.keys(item.attributes).length > 0) {
@@ -344,7 +346,7 @@ export default function CartPage() {
         .map(([k, val]) => `${k}: ${val}`)
         .join(", ");
     }
-    return item.sku ? `SKU: ${item.sku}` : "Tiêu chuẩn";
+    return item.sku ? t("cart.variation.sku", { sku: item.sku }) : t("cart.variation.standard");
   };
 
   // ── SKELETON LOADING ──
@@ -375,16 +377,16 @@ export default function CartPage() {
       <div className="min-h-[60vh] flex flex-col items-center justify-center bg-[#f5f5f5] px-4">
         <div className="bg-white p-8 rounded-lg shadow-xs text-center max-w-md w-full">
           <i className="fas fa-exclamation-triangle text-4xl text-orange-500 mb-3" />
-          <h2 className="text-lg font-bold text-gray-800 mb-2">Không thể tải giỏ hàng</h2>
+          <h2 className="text-lg font-bold text-gray-800 mb-2">{t("cart.loadErrorTitle")}</h2>
           <p className="text-sm text-gray-500 mb-4">
-            {error instanceof Error ? error.message : "Đã có lỗi xảy ra khi kết nối máy chủ."}
+            {error instanceof Error ? error.message : t("cart.loadErrorDesc")}
           </p>
           <button
             type="button"
             onClick={() => refetch()}
             className="w-full rounded-sm bg-[#ee4d2d] py-2.5 text-sm font-medium text-white hover:bg-[#d73211] transition-colors"
           >
-            Thử lại
+            {t("cart.retry")}
           </button>
         </div>
       </div>
@@ -399,7 +401,7 @@ export default function CartPage() {
           <div className="flex items-center gap-3 sm:gap-4">
             <div className="h-6 w-px " />
             <h1 className="text-base sm:text-xl font-medium text-[#ee4d2d]">
-             Giỏ Hàng
+             {t("cart.title")}
             </h1>
           </div>
 
@@ -407,7 +409,7 @@ export default function CartPage() {
             to="/products"
             className="text-xs sm:text-sm text-gray-600 hover:text-[#ee4d2d] flex items-center gap-1"
           >
-            <span>Tiếp tục tìm kiếm</span>
+            <span>{t("cart.continueSearch")}</span>
             <i className="fas fa-chevron-right text-[10px]" />
           </Link>
         </div>
@@ -421,11 +423,11 @@ export default function CartPage() {
           <span>
             {subtotal >= 500000 ? (
               <strong className="text-emerald-600 font-semibold">
-                Bạn đã được Miễn phí vận chuyển cho đơn hàng này!
+                {t("cart.freeShippingAchieved")}
               </strong>
             ) : (
               <span>
-                Mua thêm <strong>{formatPrice(Math.max(0, 500000 - subtotal))}</strong> để được <strong>Miễn phí vận chuyển</strong> toàn quốc (đơn từ 500.000đ).
+                {t("cart.freeShippingRemaining", { amount: formatPrice(Math.max(0, 500000 - subtotal)) })}
               </span>
             )}
           </span>
@@ -438,11 +440,11 @@ export default function CartPage() {
               checked={isAllSelected}
               onChange={handleToggleSelectAll}
             />
-            <span>Sản Phẩm ({items.length})</span>
-            <span className="text-center">Đơn Giá</span>
-            <span className="text-center">Số Lượng</span>
-            <span className="text-center">Số Tiền</span>
-            <span className="text-center">Thao Tác</span>
+            <span>{t("cart.table.product", { count: items.length })}</span>
+            <span className="text-center">{t("cart.table.unitPrice")}</span>
+            <span className="text-center">{t("cart.table.quantity")}</span>
+            <span className="text-center">{t("cart.table.total")}</span>
+            <span className="text-center">{t("cart.table.action")}</span>
           </div>
         )}
 
@@ -491,7 +493,7 @@ export default function CartPage() {
                         />
                         {isSoldOut && (
                           <div className="absolute inset-0 bg-black/50 flex items-center justify-center text-white text-[9px] font-bold">
-                            HẾT HÀNG
+                            {t("cart.soldOut")}
                           </div>
                         )}
                       </div>
@@ -535,7 +537,7 @@ export default function CartPage() {
                               disabled={deletingIds.includes(item._id)}
                               onClick={() => handleDeleteItem(item._id)}
                               className="text-xs text-gray-400 hover:text-[#ee4d2d] p-1 disabled:opacity-50"
-                              title="Xóa sản phẩm"
+                              title={t("cart.deleteTitle")}
                             >
                               {deletingIds.includes(item._id) ? (
                                 <i className="fas fa-spinner fa-spin text-xs" />
@@ -586,10 +588,10 @@ export default function CartPage() {
                         {deletingIds.includes(item._id) ? (
                           <>
                             <i className="fas fa-spinner fa-spin text-xs" />
-                            <span>Đang xóa...</span>
+                            <span>{t("cart.deleting")}</span>
                           </>
                         ) : (
-                          <span>Xóa</span>
+                          <span>{t("cart.delete")}</span>
                         )}
                       </button>
                     </div>
@@ -605,16 +607,16 @@ export default function CartPage() {
               <i className="fas fa-shopping-cart" />
             </div>
             <h3 className="text-base sm:text-lg font-medium text-gray-700">
-              Giỏ hàng của bạn còn trống
+              {t("cart.emptyTitle")}
             </h3>
             <p className="mt-1 text-xs sm:text-sm text-gray-400">
-              Hãy chọn những sản phẩm yêu thích và thêm vào giỏ hàng ngay!
+              {t("cart.emptySubtitle")}
             </p>
             <Link
               to="/"
               className="mt-6 rounded-sm bg-[#ee4d2d] px-8 py-2.5 text-sm font-semibold text-white hover:bg-[#d73211] shadow-md transition-all active:scale-95"
             >
-              MUA NGAY
+              {t("cart.buyNow")}
             </Link>
           </div>
         )}
@@ -633,7 +635,7 @@ export default function CartPage() {
                     checked={isAllSelected}
                     onChange={handleToggleSelectAll}
                   />
-                  <span>Chọn tất cả ({items.length})</span>
+                  <span>{t("cart.selectAll", { count: items.length })}</span>
                 </label>
 
                 <button
@@ -641,7 +643,7 @@ export default function CartPage() {
                   onClick={() => clearCartMutation.mutate()}
                   className="hidden text-xs sm:text-sm text-gray-600 hover:text-[#ee4d2d] sm:block"
                 >
-                  Xóa tất cả
+                  {t("cart.deleteAll")}
                 </button>
               </div>
 
@@ -649,14 +651,14 @@ export default function CartPage() {
               <div className="flex items-center gap-3 sm:gap-6 ml-auto">
                 <div className="text-right">
                   <div className="text-xs sm:text-sm text-gray-600">
-                    Tổng thanh toán ({selectedCount} sản phẩm / {totalQuantity} món):
+                    {t("cart.totalPayment", { selected: selectedCount, quantity: totalQuantity })}
                   </div>
                   <div className="text-base sm:text-2xl font-bold text-[#ee4d2d]">
                     {formatPrice(totalPrice)}
                   </div>
                   {shippingFee > 0 && (
                     <div className="text-[10px] text-gray-400">
-                      Phí vận chuyển: {formatPrice(shippingFee)}
+                      {t("cart.shippingFee", { fee: formatPrice(shippingFee) })}
                     </div>
                   )}
                 </div>
@@ -675,10 +677,10 @@ export default function CartPage() {
                   {validateCartMutation.isPending ? (
                     <>
                       <i className="fas fa-spinner fa-spin" />
-                      <span>Đang xử lý...</span>
+                      <span>{t("cart.processing")}</span>
                     </>
                   ) : (
-                    <span>Mua Hàng</span>
+                    <span>{t("cart.checkout")}</span>
                   )}
                 </button>
               </div>
@@ -693,7 +695,7 @@ export default function CartPage() {
           <div className="w-full max-w-lg rounded-lg bg-white p-6 shadow-2xl">
             <div className="flex items-center gap-2 text-orange-600 font-bold text-base pb-3 border-b border-gray-100">
               <i className="fas fa-exclamation-triangle" />
-              <span>Giỏ hàng có thay đổi về tồn kho / giá</span>
+              <span>{t("cart.validation.title")}</span>
             </div>
 
             <div className="mt-4 space-y-2 max-h-60 overflow-y-auto">
@@ -709,7 +711,7 @@ export default function CartPage() {
             </div>
 
             <p className="mt-3 text-xs text-gray-500">
-              Chúng tôi đã tự động cập nhật giỏ hàng theo đúng dữ liệu mới nhất từ kho hàng. Vui lòng kiểm tra lại trước khi tiếp tục.
+              {t("cart.validation.desc")}
             </p>
 
             <div className="mt-5 flex justify-end gap-3">
@@ -718,7 +720,7 @@ export default function CartPage() {
                 onClick={() => setValidationModal({ show: false, issues: [] })}
                 className="px-4 py-2 rounded-sm border border-gray-300 text-xs font-medium text-gray-700 hover:bg-gray-50"
               >
-                Kiểm tra lại
+                {t("cart.validation.recheck")}
               </button>
               <button
                 type="button"
@@ -732,7 +734,7 @@ export default function CartPage() {
                 }}
                 className="px-5 py-2 rounded-sm bg-[#ee4d2d] text-xs font-semibold text-white hover:bg-[#d73211]"
               >
-                Tiếp tục thanh toán
+                {t("cart.validation.proceed")}
               </button>
             </div>
           </div>

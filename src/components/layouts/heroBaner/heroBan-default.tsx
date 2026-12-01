@@ -1,6 +1,7 @@
 import "./heroBaner.css";
 import React from "react";
 import { Link } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Autoplay, EffectFade, Pagination, A11y } from "swiper/modules";
 import { useBanners } from "../../hooks/banners";
@@ -10,19 +11,6 @@ import "swiper/css";
 import "swiper/css/effect-fade";
 import "swiper/css/pagination";
 
-interface ServiceItem {
-  name: string;
-  icon: string;
-  color: string;
-}
-
-const services: ServiceItem[] = [
-  { name: "Shopee Super Cheap", icon: "fa-tags", color: "text-blue-500" },
-  { name: "Fulfillment by Shopee", icon: "fa-shopping-bag", color: "text-red-500" },
-  { name: "Shopee Home", icon: "fa-home", color: "text-teal-500" },
-  { name: "Shopee Rewards", icon: "fa-star", color: "text-orange-500" },
-  { name: "Telco & Bills", icon: "fa-mobile-alt", color: "text-green-500" },
-];
 
 const fallbackBannerSlides: Banner[] = [
   {
@@ -73,9 +61,31 @@ const fallbackBannerSlides: Banner[] = [
 ];
 
 export default function HeroBanner() {
+  const { t } = useTranslation("common");
   const { banners, isLoading } = useBanners({ placement: "home_hero" });
 
-  const displaySlides = banners.length > 0 ? banners : fallbackBannerSlides;
+  const localizedFallbackSlides: Banner[] = [
+    {
+      ...fallbackBannerSlides[0],
+      alt: t("hero.fallbackSlides.slide1.alt"),
+      date: t("hero.fallbackSlides.slide1.date"),
+      subtitle: t("hero.fallbackSlides.slide1.subtitle"),
+    },
+    {
+      ...fallbackBannerSlides[1],
+      alt: t("hero.fallbackSlides.slide2.alt"),
+      date: t("hero.fallbackSlides.slide2.date"),
+      subtitle: t("hero.fallbackSlides.slide2.subtitle"),
+    },
+    {
+      ...fallbackBannerSlides[2],
+      alt: t("hero.fallbackSlides.slide3.alt"),
+      date: t("hero.fallbackSlides.slide3.date"),
+      subtitle: t("hero.fallbackSlides.slide3.subtitle"),
+    },
+  ];
+
+  const displaySlides = banners.length > 0 ? banners : localizedFallbackSlides;
 
   return (
     <section className="bg-white pt-4 pb-4 sm:pt-6 lg:pt-8">
@@ -191,7 +201,7 @@ export default function HeroBanner() {
                               <div className="mt-2 flex gap-4 sm:gap-6">
                                 {slide.discount && (
                                   <div>
-                                    <p className="text-[10px] sm:text-xs">GIẢM ĐẾN</p>
+                                    <p className="text-[10px] sm:text-xs">{t("hero.discountUpTo")}</p>
                                     <p className="text-2xl font-black sm:text-4xl">
                                       {slide.discount}
                                     </p>
@@ -200,7 +210,7 @@ export default function HeroBanner() {
 
                                 {slide.voucher && (
                                   <div>
-                                    <p className="text-[10px] sm:text-xs">VOUCHER</p>
+                                    <p className="text-[10px] sm:text-xs">{t("hero.voucher")}</p>
                                     <p className="text-2xl font-black sm:text-4xl">
                                       {slide.voucher}
                                     </p>
@@ -230,15 +240,15 @@ export default function HeroBanner() {
 
               <div className="absolute inset-0 flex flex-col justify-center bg-red-500/70 p-2 text-white transition-colors duration-300 group-hover:bg-red-500/60 sm:p-3">
                 <p className="text-[10px] font-bold sm:text-xs">
-                  SHOPEE HOME
+                  {t("hero.shopeeHome")}
                 </p>
 
                 <p className="text-sm font-black leading-tight sm:text-xl">
-                  MUA HÀNG TO CÓ SHOP-MIMU LO
+                  {t("hero.shopeeHomeTitle")}
                 </p>
 
                 <p className="mt-1 text-[9px] sm:text-[10px]">
-                  Miễn phí lắp đặt | Deal giảm đến 50%
+                  {t("hero.shopeeHomeSub")}
                 </p>
               </div>
             </div>
@@ -253,41 +263,24 @@ export default function HeroBanner() {
 
               <div className="absolute inset-0 flex flex-col justify-center bg-sky-500/70 p-2 text-white transition-colors duration-300 group-hover:bg-sky-500/60 sm:p-3">
                 <span className="w-fit bg-red-600 px-1 text-[10px] font-bold">
-                  LIVE
+                  {t("hero.liveBadge")}
                 </span>
 
                 <p className="text-sm font-black leading-tight sm:text-xl">
-                  ĐỦ NHU CẦU HỜI MỌI DEAL
+                  {t("hero.liveTitle")}
                 </p>
 
                 <p className="mt-1 text-[9px] sm:text-[10px]">
-                  Giảm đến 50% | Voucher 15%
+                  {t("hero.liveSub")}
                 </p>
               </div>
             </div>
           </div>
         </div>
-
-        {/* Services */}
         <div className="mt-6 grid grid-cols-3 gap-3 sm:mt-8 sm:grid-cols-5 sm:gap-4">
-          {services.map((service) => (
-            <div
-              key={service.name}
-              className="group flex cursor-pointer flex-col items-center gap-2"
-            >
-              <div className="flex h-10 w-10 items-center justify-center rounded-2xl border border-gray-100 bg-white shadow-sm transition-transform group-hover:-translate-y-1 sm:h-12 sm:w-12">
-                <i
-                  className={`fas ${service.icon} text-lg sm:text-xl ${service.color}`}
-                />
-              </div>
-
-              <span className="text-center text-[10px] leading-tight text-gray-700 sm:text-xs">
-                {service.name}
-              </span>
+          
             </div>
-          ))}
         </div>
-      </div>
     </section>
   );
 }
