@@ -1,6 +1,7 @@
 
 import "../../App.css";
-import Navbar from './navbar-default'
+import Navbar from './navbar-default';
+import Footer from "./footer"
 import { Outlet } from "react-router-dom";
 
 function LayoutDefault() {
@@ -10,7 +11,7 @@ function LayoutDefault() {
       <main>
         <Outlet/>
       </main>
-      
+      <Footer/>
     </div>
   );
 }

@@ -8,7 +8,7 @@ interface LayoutDefaultProps {
   children?: ReactNode;
 }
 
-const LayoutDefault = ({ children }: LayoutDefaultProps) => {
+const InformationUserLayoutDefault = ({ children }: LayoutDefaultProps) => {
   const accessToken = useAuthStore((state) => state.accessToken);
   const user = useAuthStore((state) => state.user);
   const location = useLocation();
@@ -34,4 +34,4 @@ const LayoutDefault = ({ children }: LayoutDefaultProps) => {
   );
 };
 
-export default LayoutDefault;
+export default InformationUserLayoutDefault;

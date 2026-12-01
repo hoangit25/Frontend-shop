@@ -1,6 +1,7 @@
 
 import { useState, useRef } from "react";
 import { Link, useNavigate, useParams, useSearchParams } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import ProductItem from "./product-list";
 import Pagination from "./pagination";
 import { useProducts } from "../../hooks/products";
@@ -9,6 +10,7 @@ import { useAddToCart } from "../../hooks/cart";
 import type { Product } from "../../types/product.type";
 
 export default function ProductsPage() {
+  const { t } = useTranslation("products");
   const navigate = useNavigate();
   const { slug } = useParams<{ slug?: string }>();
   const [searchParams, setSearchParams] = useSearchParams();
@@ -74,14 +76,6 @@ export default function ProductsPage() {
       if (cat) return cat.name;
     }
     // Priority 2: infer from first product's categoryId when searching by keyword
-    if (searchKeyword && products.length > 0) {
-      const firstProductCatId = products[0].categoryId;
-      if (firstProductCatId) {
-        const cat = categories.find((c) => c._id === firstProductCatId);
-        if (cat) return cat.name;
-      }
-    }
-    return null;
   })();
 
   // Update URL params
@@ -132,7 +126,7 @@ export default function ProductsPage() {
       product.status === "OUT_OF_STOCK"
     ) {
       setToastMessage(
-        `Sản phẩm "${product.name}" hiện đang hết hàng!`
+        t("toast.outOfStock", { name: product.name })
       );
 
       setTimeout(() => setToastMessage(null), 3000);
@@ -154,7 +148,7 @@ export default function ProductsPage() {
           setRecentAddedId(productId);
 
           setToastMessage(
-            `Đã thêm "${product.name}" vào giỏ hàng!`
+            t("toast.added", { name: product.name })
           );
 
           setTimeout(() => {
@@ -176,9 +170,9 @@ export default function ProductsPage() {
           const errMsg =
             err?.response?.data?.message ||
             err?.message ||
-            "Không thể thêm vào giỏ hàng.";
+            t("toast.addFailed");
 
-          setToastMessage(`Lỗi: ${errMsg}`);
+          setToastMessage(t("toast.errorPrefix", { message: errMsg }));
 
           setTimeout(() => setToastMessage(null), 3500);
         },
@@ -227,7 +221,7 @@ export default function ProductsPage() {
               text-orange-400 hover:text-orange-300
             "
           >
-            Xem giỏ
+            {t("toast.viewCart")}
           </Link>
         </div>
       )}
@@ -246,7 +240,7 @@ export default function ProductsPage() {
           to="/"
           className="hover:text-orange-500 transition-colors"
         >
-          Trang chủ
+          {t("page.home")}
         </Link>
 
         <i className="fas fa-chevron-right text-[9px] text-gray-400" />
@@ -257,7 +251,7 @@ export default function ProductsPage() {
               to="/products"
               className="hover:text-orange-500 transition-colors"
             >
-              Tất cả sản phẩm
+              {t("page.allProducts")}
             </Link>
 
             <i className="fas fa-chevron-right text-[9px] text-gray-400" />
@@ -268,7 +262,7 @@ export default function ProductsPage() {
           </>
         ) : (
           <span className="text-gray-800 font-medium">
-            Tất cả sản phẩm
+            {t("page.allProducts")}
           </span>
         )}
       </nav>
@@ -339,7 +333,7 @@ export default function ProductsPage() {
                 transition-all
               "
             >
-              <option value="">Tất cả danh mục</option>
+              <option value="">{t("page.allCategories")}</option>
 
               {categories.map((cat) => (
                 <option key={cat._id} value={cat._id}>
@@ -376,81 +370,14 @@ export default function ProductsPage() {
                 transition-all
               "
             >
-              <option value="createdAt-desc">Mới nhất</option>
-              <option value="sold-desc">Bán chạy nhất</option>
-              <option value="price-asc">Giá: Thấp đến Cao</option>
-              <option value="price-desc">Giá: Cao đến Thấp</option>
-              <option value="rating-desc">Đánh giá cao nhất</option>
+              <option value="createdAt-desc">{t("page.sort.newest")}</option>
+              <option value="sold-desc">{t("page.sort.bestSelling")}</option>
+              <option value="price-asc">{t("page.sort.priceAsc")}</option>
+              <option value="price-desc">{t("page.sort.priceDesc")}</option>
+              <option value="rating-desc">{t("page.sort.topRated")}</option>
             </select>
           </div>
 
-          {/* Search */}
-          <div
-            className="
-              flex items-center gap-2
-              w-full lg:w-auto
-              min-w-0
-            "
-          >
-            <div
-              className="
-                relative flex-1
-                min-w-0
-                lg:w-64 lg:flex-none
-              "
-            >
-              <input
-                type="text"
-                placeholder="Tìm kiếm sản phẩm..."
-                defaultValue={searchKeyword}
-                onKeyDown={(e) => {
-                  if (e.key === "Enter") {
-                    updateParam(
-                      "keyword",
-                      (e.target as HTMLInputElement).value.trim()
-                    );
-                  }
-                }}
-                className="
-                  w-full
-                  pl-9 pr-3 py-2.5
-                  rounded-lg
-                  border border-gray-200
-                  text-xs sm:text-sm
-                  outline-none
-                  focus:border-orange-500
-                  focus:ring-2 focus:ring-orange-100
-                  transition-all
-                "
-              />
-
-              <i
-                className="
-                  fas fa-search
-                  absolute left-3 top-1/2
-                  -translate-y-1/2
-                  text-gray-400 text-xs
-                "
-              />
-            </div>
-
-            {searchKeyword && (
-              <button
-                type="button"
-                onClick={() => updateParam("keyword", "")}
-                className="
-                  shrink-0
-                  text-xs sm:text-sm
-                  text-red-500
-                  hover:text-red-600
-                  hover:underline
-                  px-1
-                "
-              >
-                Xoá
-              </button>
-            )}
-          </div>
         </div>
       </section>
 
@@ -504,13 +431,13 @@ export default function ProductsPage() {
           <i className="fas fa-exclamation-circle text-4xl text-red-400 mb-3" />
 
           <h3 className="text-base font-semibold text-gray-800 mb-1">
-            Không thể tải dữ liệu
+            {t("page.errorTitle")}
           </h3>
 
           <p className="text-sm text-gray-500 max-w-sm mb-4">
             {error instanceof Error
               ? error.message
-              : "Đã xảy ra lỗi trong quá trình tải sản phẩm."}
+              : t("page.errorDesc")}
           </p>
 
           <button
@@ -526,7 +453,7 @@ export default function ProductsPage() {
             "
           >
             <i className="fas fa-redo-alt mr-2" />
-            Tải lại
+            {t("page.reload")}
           </button>
         </div>
       )}
@@ -546,7 +473,7 @@ export default function ProductsPage() {
           <i className="fas fa-box-open text-4xl text-gray-300 mb-3" />
 
           <p className="font-medium">
-            Không tìm thấy sản phẩm nào phù hợp.
+            {t("page.empty")}
           </p>
 
           <button
@@ -561,7 +488,7 @@ export default function ProductsPage() {
               font-medium
             "
           >
-            Xoá bộ lọc
+            {t("page.clearFilters")}
           </button>
         </div>
       )}

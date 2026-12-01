@@ -2,6 +2,7 @@
 import axios from "axios";
 import { useState, type FormEvent } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import { useQueryClient } from "@tanstack/react-query";
 import { useAuthStore } from "../../../store/auth-store";
 import { http } from "../../../utils/axios-config";
@@ -9,6 +10,7 @@ import { cartService } from "../../../api/cart/cart-service";
 import { cartKeys } from "../../../hooks/cart";
 
 export default function LoginPage() {
+  const { t } = useTranslation("auth");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [message, setMessage] = useState("");
@@ -24,7 +26,7 @@ export default function LoginPage() {
     event.preventDefault();
 
     if (!email.trim() || !password) {
-      setMessage("Vui lòng nhập đầy đủ thông tin.");
+      setMessage(t("login.missingFields"));
       return;
     }
 
@@ -93,7 +95,7 @@ export default function LoginPage() {
         : undefined;
 
       setMessage(
-        errorMessage || "Đăng nhập thất bại. Vui lòng thử lại."
+        errorMessage || t("login.failed")
       );
       setIsSubmitting(false);
     }
@@ -109,11 +111,11 @@ export default function LoginPage() {
         <section className="hidden md:flex md:w-1/2 lg:w-[45%] xl:w-[45%] bg-[#F15A24] rounded-r-[80px] lg:rounded-r-[120px] flex-col items-center justify-center text-white text-center px-8 lg:px-12 xl:px-16">
           <div className="max-w-lg">
             <h1 className="text-3xl lg:text-4xl xl:text-5xl font-bold mb-4">
-              Hello, Welcome!
+              {t("login.welcomeTitle")}
             </h1>
 
             <p className="text-lg lg:text-xl mb-8">
-              Don't have an account?
+              {t("login.noAccount")}
             </p>
 
             <Link
@@ -121,7 +123,7 @@ export default function LoginPage() {
               state={location.state}
               className="inline-flex items-center justify-center border-2 border-white text-white px-10 lg:px-12 py-3 rounded-xl text-base lg:text-lg font-medium hover:bg-white hover:text-[#F15A24] transition-colors"
             >
-              Registration
+              {t("login.registerButton")}
             </Link>
           </div>
         </section>
@@ -132,7 +134,7 @@ export default function LoginPage() {
           <div className="w-full max-w-[440px]">
 
             <h2 className="text-3xl sm:text-4xl font-bold text-center text-[#1e1e1e] mb-10 lg:mb-12">
-              Login
+              {t("login.title")}
             </h2>
 
             <form onSubmit={handleSubmit} className="space-y-5 lg:space-y-6">
@@ -144,7 +146,7 @@ export default function LoginPage() {
                   name="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="Email"
+                  placeholder={t("login.emailPlaceholder")}
                   required
                   className="w-full bg-[#E5E7EB] border-none rounded-lg px-5 sm:px-6 py-4 pr-12 focus:outline-none focus:ring-2 focus:ring-[#F15A24] text-gray-700 placeholder-gray-500"
                 />
@@ -161,7 +163,7 @@ export default function LoginPage() {
                   name="password"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  placeholder="Password"
+                  placeholder={t("login.passwordPlaceholder")}
                   required
                   className="w-full bg-[#E5E7EB] border-none rounded-lg px-5 sm:px-6 py-4 pr-12 focus:outline-none focus:ring-2 focus:ring-[#F15A24] text-gray-700 placeholder-gray-500"
                 />
@@ -177,7 +179,7 @@ export default function LoginPage() {
                   to="/forgot-password"
                   className="text-sm font-medium text-gray-600 hover:text-[#F15A24] hover:underline"
                 >
-                  Forgot Password!
+                  {t("login.forgotPassword")}
                 </Link>
               </div>
 
@@ -198,7 +200,7 @@ export default function LoginPage() {
                 disabled={isSubmitting}
                 className="w-full bg-[#F15A24] text-white font-semibold py-4 rounded-lg shadow-lg hover:bg-[#D94A1B] transition-all text-base sm:text-lg mt-4 disabled:opacity-70"
               >
-                {isSubmitting ? "Logging in..." : "Login"}
+                {isSubmitting ? t("login.submitting") : t("login.submit")}
               </button>
 
             </form>
@@ -207,14 +209,14 @@ export default function LoginPage() {
             <div className="mt-10 lg:mt-12 text-center">
 
               <p className="text-gray-600 mb-6 text-sm sm:text-base">
-                Or login with social platforms
+                {t("login.socialPrompt")}
               </p>
 
               <div className="flex justify-center gap-4 sm:gap-6">
 
                 <button
                   type="button"
-                  aria-label="Login with Facebook"
+                  aria-label={t("login.facebookAria")}
                   className="w-11 h-11 sm:w-12 sm:h-12 flex items-center justify-center border-2 border-gray-300 rounded-lg hover:bg-gray-50 transition-colors"
                 >
                   <i className="fab fa-facebook-f text-gray-700 text-xl"></i>
@@ -222,7 +224,7 @@ export default function LoginPage() {
 
                 <button
                   type="button"
-                  aria-label="Login with Google"
+                  aria-label={t("login.googleAria")}
                   className="w-11 h-11 sm:w-12 sm:h-12 flex items-center justify-center border-2 border-gray-300 rounded-lg hover:bg-gray-50 transition-colors"
                 >
                   <i className="fab fa-google text-gray-700 text-xl"></i>
@@ -230,7 +232,7 @@ export default function LoginPage() {
 
                 <button
                   type="button"
-                  aria-label="Login with TikTok"
+                  aria-label={t("login.tiktokAria")}
                   className="w-11 h-11 sm:w-12 sm:h-12 flex items-center justify-center border-2 border-gray-300 rounded-lg hover:bg-gray-50 transition-colors"
                 >
                   <i className="fab fa-tiktok text-gray-700 text-xl"></i>
@@ -244,12 +246,12 @@ export default function LoginPage() {
         {/* Mobile Registration */}
         <div className="md:hidden text-center pb-8 px-4">
           <p className="text-gray-600">
-            Don't have an account?{" "}
+            {t("login.noAccount")}{" "}
             <Link
               to="/register"
               className="text-[#F15A24] font-bold hover:underline"
             >
-              Registration
+              {t("login.registerButton")}
             </Link>
           </p>
         </div>

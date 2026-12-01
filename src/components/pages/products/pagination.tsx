@@ -1,3 +1,5 @@
+import { useTranslation } from "react-i18next";
+
 interface PaginationProps {
   currentPage: number;
   totalPages: number;
@@ -13,6 +15,7 @@ export default function Pagination({
   onPageChange,
   isLoading = false,
 }: PaginationProps) {
+  const { t } = useTranslation("products");
   if (totalPages <= 1) return null;
 
   // Thuật toán tính danh sách số trang hiển thị với dấu chấm lửng
@@ -52,10 +55,10 @@ export default function Pagination({
     <div className="flex flex-col sm:flex-row items-center justify-between gap-4 mt-8 px-2">
       {/* Thông tin số lượng sản phẩm */}
       <div className="text-xs sm:text-sm text-gray-500 order-2 sm:order-1">
-        Hiển thị trang <span className="font-semibold text-gray-700">{currentPage}</span> /{' '}
+        {t("pagination.showingPage")} <span className="font-semibold text-gray-700">{currentPage}</span> /{' '}
         <span className="font-semibold text-gray-700">{totalPages}</span>
         {totalItems !== undefined && (
-          <span className="ml-1 text-gray-400">({totalItems} sản phẩm)</span>
+          <span className="ml-1 text-gray-400">{t("pagination.totalItems", { count: totalItems })}</span>
         )}
       </div>
 
@@ -74,8 +77,8 @@ export default function Pagination({
             hover:bg-orange-50 hover:text-orange-600 hover:border-orange-200
             disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-white disabled:hover:text-gray-600 disabled:hover:border-gray-200
           "
-          title="Trang trước"
-          aria-label="Trang trước"
+          title={t("pagination.prevTitle")}
+          aria-label={t("pagination.prevTitle")}
         >
           <i className="fas fa-chevron-left text-[11px]" />
         </button>
@@ -131,8 +134,8 @@ export default function Pagination({
             hover:bg-orange-50 hover:text-orange-600 hover:border-orange-200
             disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-white disabled:hover:text-gray-600 disabled:hover:border-gray-200
           "
-          title="Trang sau"
-          aria-label="Trang sau"
+          title={t("pagination.nextTitle")}
+          aria-label={t("pagination.nextTitle")}
         >
           <i className="fas fa-chevron-right text-[11px]" />
         </button>

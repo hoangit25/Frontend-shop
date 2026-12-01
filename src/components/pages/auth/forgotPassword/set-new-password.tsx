@@ -1,4 +1,5 @@
 import { useState, type FormEvent } from "react";
+import { useTranslation } from "react-i18next";
 import { Eye, EyeOff, LockKeyhole } from "lucide-react";
 import { http } from "../../../utils/axios-config";
 import axios from "axios";
@@ -16,6 +17,7 @@ export default function PasswordResetForm({
   onSuccess,
   onSubmit,
 }: PasswordResetFormProps) {
+  const { t } = useTranslation("auth");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
 
@@ -43,12 +45,12 @@ export default function PasswordResetForm({
 
   // Danh sách điều kiện để render checklist
   const passwordRules = [
-    { label: "At least 6 characters", met: hasMinLength },
-    { label: "No more than 20 characters", met: hasMaxLength },
-    { label: "Contains a lowercase letter (a-z)", met: hasLowercase },
-    { label: "Contains an uppercase letter (A-Z)", met: hasUppercase },
-    { label: "Contains a number (0-9)", met: hasNumber },
-    { label: "Contains a special character (!@#$...)", met: hasSpecialChar },
+    { label: t("setNewPassword.rules.minLength"), met: hasMinLength },
+    { label: t("setNewPassword.rules.maxLength"), met: hasMaxLength },
+    { label: t("setNewPassword.rules.lowercase"), met: hasLowercase },
+    { label: t("setNewPassword.rules.uppercase"), met: hasUppercase },
+    { label: t("setNewPassword.rules.number"), met: hasNumber },
+    { label: t("setNewPassword.rules.special"), met: hasSpecialChar },
   ];
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
@@ -56,24 +58,22 @@ export default function PasswordResetForm({
     setError("");
 
     if (!hasMinLength) {
-      setError("Mật khẩu phải từ 6 ký tự trở lên.");
+      setError(t("setNewPassword.errors.minLength"));
       return;
     }
 
     if (!hasMaxLength) {
-      setError("Mật khẩu không được vượt quá 20 ký tự.");
+      setError(t("setNewPassword.errors.maxLength"));
       return;
     }
 
     if (!isPasswordValid) {
-      setError(
-        "Mật khẩu phải chứa ít nhất 1 chữ hoa, 1 chữ thường, 1 số và 1 ký tự đặc biệt."
-      );
+      setError(t("setNewPassword.errors.complexity"));
       return;
     }
 
     if (password !== confirmPassword) {
-      setError("Mật khẩu xác nhận không khớp.");
+      setError(t("setNewPassword.errors.mismatch"));
       return;
     }
 
@@ -97,7 +97,7 @@ export default function PasswordResetForm({
       const msg = axios.isAxiosError<{ message?: string }>(err)
         ? err.response?.data?.message
         : undefined;
-      setError(msg || "Đặt lại mật khẩu thất bại. Vui lòng thử lại.");
+      setError(msg || t("setNewPassword.errors.failed"));
     } finally {
       setIsSubmitting(false);
     }
@@ -121,11 +121,11 @@ export default function PasswordResetForm({
         {/* Heading */}
         <div className="text-center mb-8 sm:mb-10 space-y-2 sm:space-y-3">
           <h1 className="text-2xl sm:text-[28px] lg:text-3xl font-bold text-[#1a1a1a] tracking-tight">
-            Create new password
+            {t("setNewPassword.title")}
           </h1>
 
           <p className="text-sm sm:text-base text-[#8c8c8c] leading-relaxed max-w-sm mx-auto">
-            Your new password must be different from previous passwords.
+            {t("setNewPassword.subtitle")}
           </p>
         </div>
 
@@ -137,7 +137,7 @@ export default function PasswordResetForm({
               htmlFor="new-password"
               className="block text-sm sm:text-base font-semibold text-[#1a1a1a] mb-2"
             >
-              New Password
+              {t("setNewPassword.newPasswordLabel")}
             </label>
 
             <div className="relative">
@@ -149,7 +149,7 @@ export default function PasswordResetForm({
                   setPassword(e.target.value);
                   setError("");
                 }}
-                placeholder="Enter new password"
+                placeholder={t("setNewPassword.newPasswordPlaceholder")}
                 autoComplete="new-password"
                 required
                 className="
@@ -207,7 +207,7 @@ export default function PasswordResetForm({
 
             {password.length === 0 && (
               <p className="text-xs text-gray-500 mt-2">
-                Must be 6–20 characters, including uppercase, lowercase, number, and special character.
+                {t("setNewPassword.hint")}
               </p>
             )}
           </div>
@@ -218,7 +218,7 @@ export default function PasswordResetForm({
               htmlFor="confirm-password"
               className="block text-sm sm:text-base font-semibold text-[#1a1a1a] mb-2"
             >
-              Confirm Password
+              {t("setNewPassword.confirmPasswordLabel")}
             </label>
 
             <div className="relative">
@@ -230,7 +230,7 @@ export default function PasswordResetForm({
                   setConfirmPassword(e.target.value);
                   setError("");
                 }}
-                placeholder="Confirm new password"
+                placeholder={t("setNewPassword.confirmPasswordPlaceholder")}
                 autoComplete="new-password"
                 required
                 className="
@@ -275,8 +275,8 @@ export default function PasswordResetForm({
                 }`}
               >
                 {isPasswordMatched
-                  ? "Passwords match."
-                  : "Passwords do not match."}
+                  ? t("setNewPassword.passwordsMatch")
+                  : t("setNewPassword.passwordsMismatch")}
               </p>
             )}
           </div>
@@ -311,7 +311,7 @@ export default function PasswordResetForm({
               }
             `}
           >
-            {isSubmitting ? "Updating..." : "Update Password"}
+            {isSubmitting ? t("setNewPassword.submitting") : t("setNewPassword.submit")}
           </button>
         </form>
       </div>

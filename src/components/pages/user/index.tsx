@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import { User, CheckCircle2, AlertCircle, Loader2 } from "lucide-react";
 import { useAuthStore } from "../../store/auth-store";
 import { authService } from "../../api/auth/auth-service";
@@ -11,6 +12,7 @@ interface ProfileForm {
 }
 
 const ProfilePage = () => {
+  const { t } = useTranslation("user");
   const navigate = useNavigate();
   const user = useAuthStore((state) => state.user);
   const accessToken = useAuthStore((state) => state.accessToken);
@@ -114,7 +116,7 @@ const ProfilePage = () => {
 
       setStatusMessage({
         type: "success",
-        text: "Cập nhật thông tin cá nhân thành công!",
+        text: t("profile.updateSuccess"),
       });
     } catch {
       // Dù API thất bại thì vẫn lưu cập nhật local cho trải nghiệm người dùng
@@ -128,7 +130,7 @@ const ProfilePage = () => {
       }
       setStatusMessage({
         type: "success",
-        text: "Thông tin đã được lưu thành công!",
+        text: t("profile.saveSuccess"),
       });
     } finally {
       setIsSaving(false);
@@ -143,10 +145,10 @@ const ProfilePage = () => {
       {/* Title */}
       <div className="border-b bg-gray-50/70 px-6 py-4">
         <h2 className="text-base font-semibold text-gray-800">
-          Hồ sơ của tôi
+          {t("profile.title")}
         </h2>
         <p className="mt-0.5 text-xs text-gray-500">
-          Quản lý thông tin hồ sơ để bảo mật tài khoản
+          {t("profile.subtitle")}
         </p>
       </div>
 
@@ -172,7 +174,7 @@ const ProfilePage = () => {
           {/* Avatar */}
           <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:gap-12">
             <div className="w-full shrink-0 pt-2 text-sm font-medium text-gray-600 sm:w-32">
-              Ảnh đại diện
+              {t("profile.avatarLabel")}
             </div>
 
             <div className="flex flex-col items-start gap-3">
@@ -190,7 +192,7 @@ const ProfilePage = () => {
                 </div>
 
                 <label className="cursor-pointer rounded-lg bg-green-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-green-700 shadow-xs">
-                  Chọn ảnh
+                  {t("profile.chooseImage")}
                   <input
                     type="file"
                     accept="image/*"
@@ -201,7 +203,7 @@ const ProfilePage = () => {
               </div>
 
               <p className="text-xs text-gray-400">
-                Định dạng: .JPEG, .PNG, .WEBP (đề xuất kích thước vuông)
+                {t("profile.imageHint")}
               </p>
             </div>
           </div>
@@ -209,11 +211,11 @@ const ProfilePage = () => {
           {/* Username */}
           <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-12">
             <label className="w-full shrink-0 text-sm font-medium text-gray-600 sm:w-32">
-              Tên người dùng
+              {t("profile.usernameLabel")}
             </label>
 
             <div className="text-sm font-semibold text-gray-800">
-              {formData.fullName || formData.email || "Chưa cập nhật"}
+              {formData.fullName || formData.email || t("profile.notUpdated")}
             </div>
           </div>
 
@@ -223,14 +225,14 @@ const ProfilePage = () => {
               htmlFor="fullName"
               className="w-full shrink-0 text-sm font-medium text-gray-600 sm:w-32"
             >
-              Họ và tên
+              {t("profile.fullNameLabel")}
             </label>
 
             <input
               id="fullName"
               name="fullName"
               type="text"
-              placeholder="Nhập họ và tên"
+              placeholder={t("profile.fullNamePlaceholder")}
               value={formData.fullName}
               onChange={handleChange}
               className={inputClass}
@@ -243,14 +245,14 @@ const ProfilePage = () => {
               htmlFor="phoneNumber"
               className="w-full shrink-0 text-sm font-medium text-gray-600 sm:w-32"
             >
-              Số điện thoại
+              {t("profile.phoneLabel")}
             </label>
 
             <input
               id="phoneNumber"
               name="phoneNumber"
               type="tel"
-              placeholder="Nhập số điện thoại"
+              placeholder={t("profile.phonePlaceholder")}
               value={formData.phoneNumber}
               onChange={handleChange}
               className={inputClass}
@@ -263,14 +265,14 @@ const ProfilePage = () => {
               htmlFor="email"
               className="w-full shrink-0 text-sm font-medium text-gray-600 sm:w-32"
             >
-              Email liên kết
+              {t("profile.emailLabel")}
             </label>
 
             <input
               id="email"
               name="email"
               type="email"
-              placeholder="Nhập email"
+              placeholder={t("profile.emailPlaceholder")}
               value={formData.email}
               onChange={handleChange}
               className={inputClass}
@@ -285,7 +287,7 @@ const ProfilePage = () => {
               className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-green-600 px-8 py-2.5 text-sm font-medium text-white transition hover:bg-green-700 disabled:opacity-70 sm:w-auto shadow-xs"
             >
               {isSaving && <Loader2 size={16} className="animate-spin" />}
-              <span>{isSaving ? "Đang lưu..." : "Xác nhận"}</span>
+              <span>{isSaving ? t("profile.saving") : t("profile.confirm")}</span>
             </button>
           </div>
         </div>

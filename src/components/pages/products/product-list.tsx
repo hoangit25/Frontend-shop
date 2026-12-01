@@ -1,5 +1,6 @@
 
 import { Link } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import type { Product } from "../../types/product.type";
 
 interface ProductItemProps {
@@ -15,7 +16,8 @@ export default function ProductItem({
   isAddingToCart = false,
   isAdded = false,
 }: ProductItemProps) {
-  const title = item.name || (item as any).title || "Sản phẩm";
+  const { t } = useTranslation("products");
+  const title = item.name || (item as any).title || t("item.defaultTitle");
 
   const thumbnail =
     item.image ||
@@ -103,14 +105,14 @@ export default function ProductItem({
               text-[10px] sm:text-xs font-semibold
             "
           >
-            Hết hàng
+            {t("item.outOfStock")}
           </span>
         )}
 
         {/* Favorite */}
         <button
           type="button"
-          aria-label="Add to favorites"
+          aria-label={t("item.favoriteAria")}
           onClick={(e) => {
             e.preventDefault();
             e.stopPropagation();
@@ -217,8 +219,8 @@ export default function ProductItem({
             "
           >
             {item.sold !== undefined
-              ? `Đã bán: ${item.sold}`
-              : `Kho: ${item.stock ?? 0}`}
+              ? t("item.sold", { count: item.sold })
+              : t("item.stock", { count: item.stock ?? 0 })}
           </span>
         </div>
 
@@ -257,22 +259,22 @@ export default function ProductItem({
           {isOutOfStock ? (
             <>
               <i className="fas fa-ban" />
-              <span>Hết hàng</span>
+              <span>{t("item.outOfStock")}</span>
             </>
           ) : isAdded ? (
             <>
               <i className="fas fa-check" />
-              <span>Đã thêm!</span>
+              <span>{t("item.added")}</span>
             </>
           ) : isAddingToCart ? (
             <>
               <i className="fas fa-circle-notch fa-spin" />
-              <span>Đang thêm...</span>
+              <span>{t("item.adding")}</span>
             </>
           ) : (
             <>
               <i className="fas fa-cart-plus" />
-              <span>Thêm vào giỏ</span>
+              <span>{t("item.addToCart")}</span>
             </>
           )}
         </button>

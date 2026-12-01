@@ -1,9 +1,11 @@
 import axios from "axios";
 import { useState, type ChangeEvent, type FormEvent } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import { http } from "../../../utils/axios-config";
 
 const RegisterPage = () => {
+  const { t } = useTranslation("auth");
   const [formData, setFormData] = useState({
     fullName: "",
     email: "",
@@ -36,21 +38,19 @@ const RegisterPage = () => {
 
     // 1. Kiểm tra validation cơ bản phía client
     if (!fullName.trim() || !email.trim() || !password) {
-      setErrorMessage("Vui lòng điền đầy đủ các thông tin bắt buộc.");
+      setErrorMessage(t("register.missingFields"));
       return;
     }
 
     if (fullName.trim().length < 2) {
-      setErrorMessage("Họ và tên phải có ít nhất 2 ký tự.");
+      setErrorMessage(t("register.fullNameMin"));
       return;
     }
 
     // Backend regex: ít nhất 1 chữ hoa, 1 chữ thường, 1 số, 1 ký tự đặc biệt, độ dài 6-20 ký tự
     const passwordRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{6,20}$/;
     if (!passwordRegex.test(password)) {
-      setErrorMessage(
-        "Mật khẩu phải từ 6-20 ký tự, bao gồm ít nhất 1 chữ hoa, 1 chữ thường, 1 số và 1 ký tự đặc biệt (@$!%*?&)."
-      );
+      setErrorMessage(t("register.passwordInvalid"));
       return;
     }
 
@@ -64,7 +64,7 @@ const RegisterPage = () => {
         password,
       });
 
-      setSuccessMessage("Đăng ký tài khoản thành công! Đang chuyển sang trang đăng nhập...");
+      setSuccessMessage(t("register.success"));
 
       // 3. Chuyển hướng sang trang Login sau 1.5 giây (giữ lại location.state nếu có)
       setTimeout(() => {
@@ -75,7 +75,7 @@ const RegisterPage = () => {
         ? error.response?.data?.message
         : undefined;
 
-      setErrorMessage(apiMessage || "Đăng ký thất bại. Vui lòng kiểm tra lại thông tin.");
+      setErrorMessage(apiMessage || t("register.failed"));
       setIsSubmitting(false);
     }
   };
@@ -86,7 +86,7 @@ const RegisterPage = () => {
       <div className="w-full md:w-1/2 flex flex-col items-center justify-center px-6 sm:px-10 py-10">
         <div className="w-full max-w-md">
           <h1 className="text-3xl sm:text-4xl font-bold text-gray-800 text-center mb-8">
-            Registration
+            {t("register.title")}
           </h1>
 
           {/* Thông báo lỗi */}
@@ -114,7 +114,7 @@ const RegisterPage = () => {
                   name="fullName"
                   value={formData.fullName}
                   onChange={handleChange}
-                  placeholder="Full Name (Họ và tên)"
+                  placeholder={t("register.fullNamePlaceholder")}
                   required
                   disabled={isSubmitting}
                   className="w-full bg-[#E5E7EB] border-none rounded-lg py-3.5 px-5 pr-12 focus:ring-2 focus:ring-[#F15A24] outline-none text-gray-700 placeholder-gray-500 disabled:opacity-60"
@@ -132,7 +132,7 @@ const RegisterPage = () => {
                   name="email"
                   value={formData.email}
                   onChange={handleChange}
-                  placeholder="Email"
+                  placeholder={t("register.emailPlaceholder")}
                   required
                   disabled={isSubmitting}
                   className="w-full bg-[#E5E7EB] border-none rounded-lg py-3.5 px-5 pr-12 focus:ring-2 focus:ring-[#F15A24] outline-none text-gray-700 placeholder-gray-500 disabled:opacity-60"
@@ -150,7 +150,7 @@ const RegisterPage = () => {
                   name="password"
                   value={formData.password}
                   onChange={handleChange}
-                  placeholder="Password"
+                  placeholder={t("register.passwordPlaceholder")}
                   required
                   disabled={isSubmitting}
                   className="w-full bg-[#E5E7EB] border-none rounded-lg py-3.5 px-5 pr-12 focus:ring-2 focus:ring-[#F15A24] outline-none text-gray-700 placeholder-gray-500 disabled:opacity-60"
@@ -163,7 +163,7 @@ const RegisterPage = () => {
 
               {/* Gợi ý mật khẩu */}
               <p className="text-[11px] text-gray-500 leading-relaxed">
-                * Mật khẩu tối thiểu 6 ký tự, gồm ít nhất 1 chữ hoa, 1 chữ thường, 1 số và 1 ký tự đặc biệt (@$!%*?&).
+                {t("register.passwordHint")}
               </p>
             </div>
 
@@ -176,10 +176,10 @@ const RegisterPage = () => {
               {isSubmitting ? (
                 <>
                   <i className="fas fa-spinner fa-spin" />
-                  Đang đăng ký...
+                  {t("register.submitting")}
                 </>
               ) : (
-                "Registration"
+                t("register.submit")
               )}
             </button>
           </form>
@@ -187,13 +187,13 @@ const RegisterPage = () => {
           {/* Social Login */}
           <div className="text-center">
             <p className="text-gray-600 text-sm mb-4">
-              Or login with social platforms
+              {t("register.socialPrompt")}
             </p>
 
             <div className="flex justify-center space-x-4">
               <button
                 type="button"
-                aria-label="Login with Facebook"
+                aria-label={t("login.facebookAria")}
                 className="w-10 h-10 border border-gray-400 rounded-md flex items-center justify-center hover:bg-gray-50 transition-colors"
               >
                 <i className="fab fa-facebook-f text-gray-700"></i>
@@ -201,7 +201,7 @@ const RegisterPage = () => {
 
               <button
                 type="button"
-                aria-label="Login with Google"
+                aria-label={t("login.googleAria")}
                 className="w-10 h-10 border border-gray-400 rounded-md flex items-center justify-center hover:bg-gray-50 transition-colors"
               >
                 <i className="fab fa-google text-gray-700"></i>
@@ -209,7 +209,7 @@ const RegisterPage = () => {
 
               <button
                 type="button"
-                aria-label="Login with TikTok"
+                aria-label={t("login.tiktokAria")}
                 className="w-10 h-10 border border-gray-400 rounded-md flex items-center justify-center hover:bg-gray-50 transition-colors"
               >
                 <i className="fab fa-tiktok text-gray-700"></i>
@@ -223,11 +223,11 @@ const RegisterPage = () => {
       <div className="hidden md:flex md:w-1/2 bg-[#F15A24] rounded-tl-[150px] rounded-bl-[150px] flex-col items-center justify-center text-white px-10">
         <div className="text-center">
           <h2 className="text-5xl font-bold mb-6">
-            Welcome !
+            {t("register.welcomeTitle")}
           </h2>
 
           <p className="text-lg mb-8 opacity-90">
-            Already have an account?
+            {t("register.hasAccount")}
           </p>
 
           <Link
@@ -235,7 +235,7 @@ const RegisterPage = () => {
             state={location.state}
             className="border-2 border-white text-white font-medium py-3 px-16 rounded-full hover:bg-white hover:text-[#F15A24] transition-all inline-block"
           >
-            Login
+            {t("register.loginButton")}
           </Link>
         </div>
       </div>
