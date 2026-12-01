@@ -1,0 +1,80 @@
+{
+  "section": {
+    "title": "Sản phẩm nổi bật",
+    "loading": "Đang tải...",
+    "subtitle": "Khám phá các sản phẩm hot giá ưu đãi (Trang {{page}})",
+    "viewAll": "Xem tất cả",
+    "loadError": "Không thể tải danh sách sản phẩm. Vui lòng thử lại.",
+    "reloadPage": "Tải lại trang",
+    "emptyPage": "Chưa có sản phẩm nào ở trang này."
+  },
+  "page": {
+    "home": "Trang chủ",
+    "allProducts": "Tất cả sản phẩm",
+    "allCategories": "Tất cả danh mục",
+    "sort": {
+      "newest": "Mới nhất",
+      "bestSelling": "Bán chạy nhất",
+      "priceAsc": "Giá: Thấp đến Cao",
+      "priceDesc": "Giá: Cao đến Thấp",
+      "topRated": "Đánh giá cao nhất"
+    },
+    "errorTitle": "Không thể tải dữ liệu",
+    "errorDesc": "Đã xảy ra lỗi trong quá trình tải sản phẩm.",
+    "reload": "Tải lại",
+    "empty": "Không tìm thấy sản phẩm nào phù hợp.",
+    "clearFilters": "Xoá bộ lọc"
+  },
+  "toast": {
+    "outOfStock": "Sản phẩm \"{{name}}\" hiện đang hết hàng!",
+    "added": "Đã thêm \"{{name}}\" vào giỏ hàng!",
+    "addFailed": "Không thể thêm vào giỏ hàng.",
+    "errorPrefix": "Lỗi: {{message}}",
+    "viewCart": "Xem giỏ"
+  },
+  "item": {
+    "defaultTitle": "Sản phẩm",
+    "outOfStock": "Hết hàng",
+    "favoriteAria": "Thêm vào yêu thích",
+    "sold": "Đã bán: {{count}}",
+    "stock": "Kho: {{count}}",
+    "added": "Đã thêm!",
+    "adding": "Đang thêm...",
+    "addToCart": "Thêm vào giỏ"
+  },
+  "detail": {
+    "notFoundTitle": "Không tìm thấy sản phẩm",
+    "notFoundDesc": "Sản phẩm không tồn tại hoặc đã bị xóa.",
+    "retry": "Thử lại",
+    "backToList": "Về danh sách sản phẩm",
+    "addedToast": "Đã thêm vào giỏ hàng!",
+    "home": "Trang chủ",
+    "products": "Sản phẩm",
+    "sale": "SALE",
+    "viewImageAria": "Xem ảnh {{index}}",
+    "brandLabel": "Thương hiệu:",
+    "brandDefault": "Chính hãng",
+    "reviews": "({{count}} đánh giá)",
+    "sold": "Đã bán:",
+    "discountPercent": "Giảm {{percent}}%",
+    "unselected": "Chưa chọn",
+    "colorOption": "Màu sắc",
+    "sizeOption": "Kích cỡ",
+    "inStock": "Còn hàng ({{count}} sản phẩm)",
+    "outOfStockBadge": "Tạm hết hàng",
+    "descriptionTitle": "Mô tả sản phẩm",
+    "noDescription": "Chưa có mô tả chi tiết cho sản phẩm này.",
+    "tags": "Tags:",
+    "decreaseQtyAria": "Giảm số lượng",
+    "increaseQtyAria": "Tăng số lượng",
+    "adding": "Đang thêm vào giỏ...",
+    "addToCart": "Thêm vào giỏ hàng",
+    "outOfStockBtn": "Hết hàng"
+  },
+  "pagination": {
+    "showingPage": "Hiển thị trang",
+    "totalItems": "({{count}} sản phẩm)",
+    "prevTitle": "Trang trước",
+    "nextTitle": "Trang sau"
+  }
+}

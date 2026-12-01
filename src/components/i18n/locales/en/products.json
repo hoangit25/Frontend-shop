@@ -1,0 +1,80 @@
+{
+  "section": {
+    "title": "Featured Products",
+    "loading": "Loading...",
+    "subtitle": "Discover hot products with great deals (Page {{page}})",
+    "viewAll": "View all",
+    "loadError": "Unable to load product list. Please try again.",
+    "reloadPage": "Reload page",
+    "emptyPage": "No products on this page yet."
+  },
+  "page": {
+    "home": "Home",
+    "allProducts": "All Products",
+    "allCategories": "All Categories",
+    "sort": {
+      "newest": "Newest",
+      "bestSelling": "Best Selling",
+      "priceAsc": "Price: Low to High",
+      "priceDesc": "Price: High to Low",
+      "topRated": "Highest Rated"
+    },
+    "errorTitle": "Unable to load data",
+    "errorDesc": "An error occurred while loading products.",
+    "reload": "Reload",
+    "empty": "No matching products found.",
+    "clearFilters": "Clear filters"
+  },
+  "toast": {
+    "outOfStock": "Product \"{{name}}\" is currently out of stock!",
+    "added": "Added \"{{name}}\" to your cart!",
+    "addFailed": "Unable to add to cart.",
+    "errorPrefix": "Error: {{message}}",
+    "viewCart": "View cart"
+  },
+  "item": {
+    "defaultTitle": "Product",
+    "outOfStock": "Out of stock",
+    "favoriteAria": "Add to favorites",
+    "sold": "Sold: {{count}}",
+    "stock": "Stock: {{count}}",
+    "added": "Added!",
+    "adding": "Adding...",
+    "addToCart": "Add to cart"
+  },
+  "detail": {
+    "notFoundTitle": "Product not found",
+    "notFoundDesc": "The product does not exist or has been removed.",
+    "retry": "Retry",
+    "backToList": "Back to products",
+    "addedToast": "Added to cart!",
+    "home": "Home",
+    "products": "Products",
+    "sale": "SALE",
+    "viewImageAria": "View image {{index}}",
+    "brandLabel": "Brand:",
+    "brandDefault": "Official",
+    "reviews": "({{count}} reviews)",
+    "sold": "Sold:",
+    "discountPercent": "{{percent}}% OFF",
+    "unselected": "Not selected",
+    "colorOption": "Color",
+    "sizeOption": "Size",
+    "inStock": "In stock ({{count}} items)",
+    "outOfStockBadge": "Temporarily out of stock",
+    "descriptionTitle": "Product Description",
+    "noDescription": "No detailed description available for this product.",
+    "tags": "Tags:",
+    "decreaseQtyAria": "Decrease quantity",
+    "increaseQtyAria": "Increase quantity",
+    "adding": "Adding to cart...",
+    "addToCart": "Add to cart",
+    "outOfStockBtn": "Out of stock"
+  },
+  "pagination": {
+    "showingPage": "Showing page",
+    "totalItems": "({{count}} products)",
+    "prevTitle": "Previous page",
+    "nextTitle": "Next page"
+  }
+}

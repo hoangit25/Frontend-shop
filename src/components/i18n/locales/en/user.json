@@ -1,0 +1,21 @@
+{
+  "profile": {
+    "title": "My Profile",
+    "subtitle": "Manage your profile information to keep your account secure",
+    "avatarLabel": "Avatar",
+    "chooseImage": "Choose Image",
+    "imageHint": "Formats: .JPEG, .PNG, .WEBP (square dimensions recommended)",
+    "usernameLabel": "Username",
+    "notUpdated": "Not updated",
+    "fullNameLabel": "Full Name",
+    "fullNamePlaceholder": "Enter full name",
+    "phoneLabel": "Phone Number",
+    "phonePlaceholder": "Enter phone number",
+    "emailLabel": "Linked Email",
+    "emailPlaceholder": "Enter email",
+    "saving": "Saving...",
+    "confirm": "Save Changes",
+    "updateSuccess": "Profile information updated successfully!",
+    "saveSuccess": "Information saved successfully!"
+  }
+}

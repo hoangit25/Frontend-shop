@@ -1,0 +1,92 @@
+{
+  "appLoading": "Loading application...",
+  "notFound": "404 - Page Not Found",
+  "home": "Home",
+  "product": "Products",
+  "order": "Orders",
+  "customer": "Customers",
+  "settings": "Settings",
+  "logout": "Logout",
+  "loggingOut": "Logging out...",
+  "language": "Language",
+  "login": "Login",
+  "signUp": "Sign up",
+  "followUsOn": "Follow us on",
+  "help": "Help",
+  "account": "Account",
+  "back": "Back",
+  "retry": "Retry",
+  "reload": "Reload",
+  "viewAll": "View all",
+  "navbar": {
+    "profileTitle": "Profile information",
+    "loginTitle": "Account login",
+    "searchPlaceholder": "Search products...",
+    "searchAria": "Search",
+    "cartAria": "Cart",
+    "vietnamese": "Tiếng Việt",
+    "english": "English"
+  },
+  "footer": {
+    "customerServices": "Customer Services",
+    "description": "Always here to support you in every online shopping experience",
+    "location": "LOCATION",
+    "address": "754 Road, 36 Floor New York, USA",
+    "ourShop": "Our Shop",
+    "woodenChair": "Wooden Chair",
+    "plasticTable": "Plastic Table",
+    "pendentLight": "Pendent Light",
+    "bottle": "Bottle",
+    "usefulLinks": "Useful Links",
+    "aboutUs": "About Us",
+    "termOfService": "Terms of Service",
+    "privacyPolicy": "Privacy Policy",
+    "shipping": "Shipping"
+  },
+  "categories": {
+    "title": "Categories",
+    "viewAll": "View all",
+    "loadError": "Unable to load product categories.",
+    "empty": "No categories available yet.",
+    "prevAria": "Previous category",
+    "nextAria": "Next category"
+  },
+  "hero": {
+    "discountUpTo": "UP TO",
+    "voucher": "VOUCHER",
+    "shopeeHome": "SHOPEE HOME",
+    "shopeeHomeTitle": "BIG ITEMS? SHOP-MIMU HAS YOU COVERED",
+    "shopeeHomeSub": "Free installation | Deals up to 50% off",
+    "liveBadge": "LIVE",
+    "liveTitle": "EVERY NEED, GREAT DEALS",
+    "liveSub": "Up to 50% off | 15% Voucher",
+    "fallbackSlides": {
+      "slide1": {
+        "alt": "Sneakers shopping deals",
+        "date": "ONLY 29.10",
+        "subtitle": "Adidas Festive Season Sale"
+      },
+      "slide2": {
+        "alt": "Watches and accessories deals",
+        "date": "SPECIAL OFFER",
+        "subtitle": "Premium Fashion Accessories"
+      },
+      "slide3": {
+        "alt": "Fashion and footwear deals",
+        "date": "DAILY HOT DEALS",
+        "subtitle": "Hunt Festive Fashion Deals"
+      }
+    }
+  },
+  "userLayout": {
+    "myAccount": "My Account",
+    "backToHome": "Back to Home",
+    "defaultUser": "User",
+    "accountTitle": "Account",
+    "profile": "Personal Information",
+    "changePassword": "Change Password",
+    "myOrders": "My Orders",
+    "orderHistory": "Order History",
+    "logout": "Logout"
+  }
+}

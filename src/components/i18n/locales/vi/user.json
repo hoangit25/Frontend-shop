@@ -1,0 +1,21 @@
+{
+  "profile": {
+    "title": "Hồ sơ của tôi",
+    "subtitle": "Quản lý thông tin hồ sơ để bảo mật tài khoản",
+    "avatarLabel": "Ảnh đại diện",
+    "chooseImage": "Chọn ảnh",
+    "imageHint": "Định dạng: .JPEG, .PNG, .WEBP (đề xuất kích thước vuông)",
+    "usernameLabel": "Tên người dùng",
+    "notUpdated": "Chưa cập nhật",
+    "fullNameLabel": "Họ và tên",
+    "fullNamePlaceholder": "Nhập họ và tên",
+    "phoneLabel": "Số điện thoại",
+    "phonePlaceholder": "Nhập số điện thoại",
+    "emailLabel": "Email liên kết",
+    "emailPlaceholder": "Nhập email",
+    "saving": "Đang lưu...",
+    "confirm": "Xác nhận",
+    "updateSuccess": "Cập nhật thông tin cá nhân thành công!",
+    "saveSuccess": "Thông tin đã được lưu thành công!"
+  }
+}
