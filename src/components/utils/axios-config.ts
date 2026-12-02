@@ -3,7 +3,7 @@ import type { AxiosError, InternalAxiosRequestConfig } from "axios";
 import { useAuthStore } from "../store/auth-store";
 import {refreshAccessToken} from "./request-promise"
 
-const baseURL = import.meta.env.VITE_API_URL;
+const baseURL = import.meta.env.VITE_API_URL|| '/api/v1'.trim();
 
 export const http = axios.create({
   baseURL,

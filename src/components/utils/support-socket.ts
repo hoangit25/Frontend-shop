@@ -3,12 +3,11 @@ import { io, Socket } from 'socket.io-client';
 import { useAuthStore } from '../store/auth-store';
 
 function getSocketBaseUrl(): string {
-  const apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:5000/api/v1';
+  const apiUrl = (import.meta.env.VITE_API_URL || '/api/v1').trim();
   try {
-    const parsed = new URL(apiUrl);
-    return parsed.origin;
+    return new URL(apiUrl).origin;
   } catch {
-    return apiUrl.replace(/\/api\/v1\/?$/, '');
+    return '';
   }
 }
 
