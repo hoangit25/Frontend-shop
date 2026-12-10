@@ -183,39 +183,6 @@ const RegisterPage = () => {
               )}
             </button>
           </form>
-
-          {/* Social Login */}
-          <div className="text-center">
-            <p className="text-gray-600 text-sm mb-4">
-              {t("register.socialPrompt")}
-            </p>
-
-            <div className="flex justify-center space-x-4">
-              <button
-                type="button"
-                aria-label={t("login.facebookAria")}
-                className="w-10 h-10 border border-gray-400 rounded-md flex items-center justify-center hover:bg-gray-50 transition-colors"
-              >
-                <i className="fab fa-facebook-f text-gray-700"></i>
-              </button>
-
-              <button
-                type="button"
-                aria-label={t("login.googleAria")}
-                className="w-10 h-10 border border-gray-400 rounded-md flex items-center justify-center hover:bg-gray-50 transition-colors"
-              >
-                <i className="fab fa-google text-gray-700"></i>
-              </button>
-
-              <button
-                type="button"
-                aria-label={t("login.tiktokAria")}
-                className="w-10 h-10 border border-gray-400 rounded-md flex items-center justify-center hover:bg-gray-50 transition-colors"
-              >
-                <i className="fab fa-tiktok text-gray-700"></i>
-              </button>
-            </div>
-          </div>
         </div>
       </div>
 

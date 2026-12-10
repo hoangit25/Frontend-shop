@@ -204,42 +204,6 @@ export default function LoginPage() {
               </button>
 
             </form>
-
-            {/* Social Login */}
-            <div className="mt-10 lg:mt-12 text-center">
-
-              <p className="text-gray-600 mb-6 text-sm sm:text-base">
-                {t("login.socialPrompt")}
-              </p>
-
-              <div className="flex justify-center gap-4 sm:gap-6">
-
-                <button
-                  type="button"
-                  aria-label={t("login.facebookAria")}
-                  className="w-11 h-11 sm:w-12 sm:h-12 flex items-center justify-center border-2 border-gray-300 rounded-lg hover:bg-gray-50 transition-colors"
-                >
-                  <i className="fab fa-facebook-f text-gray-700 text-xl"></i>
-                </button>
-
-                <button
-                  type="button"
-                  aria-label={t("login.googleAria")}
-                  className="w-11 h-11 sm:w-12 sm:h-12 flex items-center justify-center border-2 border-gray-300 rounded-lg hover:bg-gray-50 transition-colors"
-                >
-                  <i className="fab fa-google text-gray-700 text-xl"></i>
-                </button>
-
-                <button
-                  type="button"
-                  aria-label={t("login.tiktokAria")}
-                  className="w-11 h-11 sm:w-12 sm:h-12 flex items-center justify-center border-2 border-gray-300 rounded-lg hover:bg-gray-50 transition-colors"
-                >
-                  <i className="fab fa-tiktok text-gray-700 text-xl"></i>
-                </button>
-
-              </div>
-            </div>
           </div>
         </section>
 
