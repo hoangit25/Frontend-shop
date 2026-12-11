@@ -1,20 +1,33 @@
 
 @import url("https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap");
 
+:root {
+  /* Bảng màu brand — nguồn sự thật duy nhất (khớp @theme trong index.css) */
+  --shop-brand: #ee4d2d;
+  --shop-brand-dark: #d73211;
+  --shop-brand-light: #ff7337;
+  --shop-brand-soft: #fff1ed;
+  --shop-brand-border: #ffd8cc;
+  --shop-page-bg: #f9f4f4;
+}
+
 body {
   font-family: "Roboto", sans-serif;
-  background-color: #f9f4f4;
+  background-color: var(--shop-page-bg);
   margin: 0;
 }
 
+/* Nền cam thương hiệu (navbar, footer, badge...) */
 .shop-orange {
-  background-color: #d53d23;
+  background-color: var(--shop-brand);
 }
 
+/* Chữ cam thương hiệu */
 .shop-orange-text {
-  color: #ee4d2d;
+  color: var(--shop-brand);
 }
 
+/* Gradient thương hiệu (banner, nút CTA) */
 .banner-gradient {
-  background: linear-gradient(to right, #ff4d2d, #ff7337);
+  background: linear-gradient(to right, var(--shop-brand), var(--shop-brand-light));
 }

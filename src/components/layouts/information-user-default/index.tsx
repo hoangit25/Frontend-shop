@@ -18,7 +18,7 @@ const InformationUserLayoutDefault = ({ children }: LayoutDefaultProps) => {
   }
 
   return (
-    <div className="flex min-h-screen bg-[#f4f7f6]">
+    <div className="flex min-h-screen bg-[#f9f4f4]">
       {/* Sidebar */}
       <Sidebar />
 

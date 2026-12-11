@@ -56,7 +56,7 @@ const PasswordField = ({
           onChange={(e) => onChange(e.target.value)}
           placeholder={placeholder}
           autoComplete="new-password"
-          className="w-full min-w-0 rounded-lg border border-gray-300 bg-white py-3 pl-4 pr-12 text-sm text-gray-800 outline-none transition placeholder:text-gray-400 focus:border-green-500 focus:ring-2 focus:ring-green-100"
+          className="w-full min-w-0 rounded-lg border border-gray-300 bg-white py-3 pl-4 pr-12 text-sm text-gray-800 outline-none transition placeholder:text-gray-400 focus:border-brand-500 focus:ring-2 focus:ring-brand-100"
         />
 
         <button
@@ -236,7 +236,7 @@ const ChangePassword = () => {
       {/* Page heading */}
       <div className="min-w-0">
         <div className="flex items-center gap-3">
-          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-green-50 text-green-600">
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-500">
             <LockKeyhole size={21} />
           </div>
 
@@ -256,7 +256,7 @@ const ChangePassword = () => {
         {/* Password form */}
         <section className="min-w-0 overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
           <div className="flex items-center gap-3 border-b border-gray-100 bg-gray-50/70 px-4 py-4 sm:px-6">
-            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-green-100 text-green-700">
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-brand-100 text-brand-600">
               <KeyRound size={18} />
             </div>
 
@@ -389,7 +389,7 @@ const ChangePassword = () => {
               <button
                 type="submit"
                 disabled={isSaving || !isValid}
-                className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-green-600 px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-green-700 disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-brand-500 px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-brand-600 disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
               >
                 {isSaving ? (
                   <>
@@ -411,7 +411,7 @@ const ChangePassword = () => {
         <aside className="min-w-0 space-y-4">
           <div className="rounded-xl border border-gray-200 bg-white p-4 shadow-sm sm:p-5">
             <div className="flex items-center gap-2">
-              <ShieldCheck size={19} className="shrink-0 text-green-600" />
+              <ShieldCheck size={19} className="shrink-0 text-brand-500" />
               <h3 className="text-sm font-semibold text-gray-800">
                 {t("changePassword.tips.title")}
               </h3>
@@ -419,7 +419,7 @@ const ChangePassword = () => {
 
             <div className="mt-4 space-y-4">
               <div className="flex items-start gap-3">
-                <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-green-50 text-green-600">
+                <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-brand-50 text-brand-500">
                   <LockKeyhole size={16} />
                 </div>
                 <div className="min-w-0">
@@ -433,7 +433,7 @@ const ChangePassword = () => {
               </div>
 
               <div className="flex items-start gap-3">
-                <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-green-50 text-green-600">
+                <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-brand-50 text-brand-500">
                   <KeyRound size={16} />
                 </div>
                 <div className="min-w-0">
@@ -447,7 +447,7 @@ const ChangePassword = () => {
               </div>
 
               <div className="flex items-start gap-3">
-                <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-green-50 text-green-600">
+                <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-brand-50 text-brand-500">
                   <ShieldCheck size={16} />
                 </div>
                 <div className="min-w-0">
@@ -462,9 +462,9 @@ const ChangePassword = () => {
             </div>
           </div>
 
-          <div className="flex items-start gap-3 rounded-xl border border-blue-100 bg-blue-50 p-4">
-            <Info size={18} className="mt-0.5 shrink-0 text-blue-600" />
-            <p className="text-xs leading-5 text-blue-700">
+          <div className="flex items-start gap-3 rounded-xl border border-brand-200 bg-brand-50 p-4">
+            <Info size={18} className="mt-0.5 shrink-0 text-brand-500" />
+            <p className="text-xs leading-5 text-brand-600">
               {t("changePassword.tips.notice")}
             </p>
           </div>

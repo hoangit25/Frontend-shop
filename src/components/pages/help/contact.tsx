@@ -29,7 +29,7 @@ const ContactPage = () => {
   return (
     <div className="min-h-screen bg-white">
       {/* Page Header */}
-      <section className="relative flex min-h-[140px] flex-col items-center justify-center bg-[#fafafa] px-4 py-8">
+      <section className="relative flex min-h-[140px] flex-col items-center justify-center bg-[#f9f4f4] px-4 py-8">
 
         {/* Back Button */}
         <button
@@ -46,8 +46,8 @@ const ContactPage = () => {
             text-gray-700
             shadow-sm
             transition-all duration-200
-            hover:border-black
-            hover:bg-black
+            hover:border-brand-500
+            hover:bg-brand-500
             hover:text-white
             hover:shadow-md
             active:scale-95
@@ -68,7 +68,7 @@ const ContactPage = () => {
         <div className="mt-3 flex items-center gap-2 text-xs text-gray-500">
           <Link
             to="/"
-            className="transition-colors hover:text-black"
+            className="transition-colors hover:text-brand-600"
           >
             {t("contact.home")}
           </Link>
@@ -137,7 +137,7 @@ const ContactPage = () => {
 
                     <a
                       href="tel:18003698287"
-                      className="text-base text-gray-800 underline underline-offset-2 transition-colors hover:text-blue-600"
+                      className="text-base text-gray-800 underline underline-offset-2 transition-colors hover:text-brand-600"
                     >
                       {contactInfo.phone}
                     </a>
@@ -159,7 +159,7 @@ const ContactPage = () => {
 
                     <a
                       href={`mailto:${contactInfo.email}`}
-                      className="break-all text-base text-gray-800 underline underline-offset-2 transition-colors hover:text-blue-600"
+                      className="break-all text-base text-gray-800 underline underline-offset-2 transition-colors hover:text-brand-600"
                     >
                       {contactInfo.email}
                     </a>
@@ -183,7 +183,7 @@ const ContactPage = () => {
                       href={directionUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-base leading-6 text-gray-800 transition-colors hover:text-blue-600"
+                      className="text-base leading-6 text-gray-800 transition-colors hover:text-brand-600"
                     >
                       {contactInfo.address}
                     </a>
@@ -199,7 +199,7 @@ const ContactPage = () => {
               <label className="mb-5 flex cursor-pointer items-start gap-2 text-xs leading-5 text-gray-500">
                 <input
                   type="checkbox"
-                  className="mt-0.5 size-3.5 shrink-0 accent-black"
+                  className="mt-0.5 size-3.5 shrink-0 accent-brand-500"
                 />
 
                 <span>
@@ -214,11 +214,11 @@ const ContactPage = () => {
                 className="
                   inline-flex min-h-11
                   items-center justify-center
-                  bg-black px-8 py-3
+                  bg-brand-500 px-8 py-3
                   text-xs font-medium uppercase tracking-wide
                   text-white
                   transition-colors duration-200
-                  hover:bg-gray-800
+                  hover:bg-brand-600
                 "
               >
                 {t("contact.getDirections")}

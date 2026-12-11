@@ -102,13 +102,13 @@ export default function LoginPage() {
   };
 
   return (
-    <main className="min-h-screen w-full bg-gray-100 flex items-center justify-center p-3 sm:p-6 lg:p-8">
+    <main className="min-h-screen w-full bg-[#f9f4f4] flex items-center justify-center p-3 sm:p-6 lg:p-8">
 
       {/* Main Container */}
       <div className="w-full max-w-[1440px] min-h-[600px] lg:min-h-[700px] bg-white rounded-2xl md:rounded-3xl overflow-hidden shadow-xl flex flex-col md:flex-row">
 
         {/* Left Panel */}
-        <section className="hidden md:flex md:w-1/2 lg:w-[45%] xl:w-[45%] bg-[#F15A24] rounded-r-[80px] lg:rounded-r-[120px] flex-col items-center justify-center text-white text-center px-8 lg:px-12 xl:px-16">
+        <section className="hidden md:flex md:w-1/2 lg:w-[45%] xl:w-[45%] bg-[#ee4d2d] rounded-r-[80px] lg:rounded-r-[120px] flex-col items-center justify-center text-white text-center px-8 lg:px-12 xl:px-16">
           <div className="max-w-lg">
             <h1 className="text-3xl lg:text-4xl xl:text-5xl font-bold mb-4">
               {t("login.welcomeTitle")}
@@ -121,7 +121,7 @@ export default function LoginPage() {
             <Link
               to="/register"
               state={location.state}
-              className="inline-flex items-center justify-center border-2 border-white text-white px-10 lg:px-12 py-3 rounded-xl text-base lg:text-lg font-medium hover:bg-white hover:text-[#F15A24] transition-colors"
+              className="inline-flex items-center justify-center border-2 border-white text-white px-10 lg:px-12 py-3 rounded-xl text-base lg:text-lg font-medium hover:bg-white hover:text-[#ee4d2d] transition-colors"
             >
               {t("login.registerButton")}
             </Link>
@@ -148,7 +148,7 @@ export default function LoginPage() {
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder={t("login.emailPlaceholder")}
                   required
-                  className="w-full bg-[#E5E7EB] border-none rounded-lg px-5 sm:px-6 py-4 pr-12 focus:outline-none focus:ring-2 focus:ring-[#F15A24] text-gray-700 placeholder-gray-500"
+                  className="w-full bg-[#E5E7EB] border-none rounded-lg px-5 sm:px-6 py-4 pr-12 focus:outline-none focus:ring-2 focus:ring-[#ee4d2d] text-gray-700 placeholder-gray-500"
                 />
 
                 <div className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-500 pointer-events-none">
@@ -165,7 +165,7 @@ export default function LoginPage() {
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder={t("login.passwordPlaceholder")}
                   required
-                  className="w-full bg-[#E5E7EB] border-none rounded-lg px-5 sm:px-6 py-4 pr-12 focus:outline-none focus:ring-2 focus:ring-[#F15A24] text-gray-700 placeholder-gray-500"
+                  className="w-full bg-[#E5E7EB] border-none rounded-lg px-5 sm:px-6 py-4 pr-12 focus:outline-none focus:ring-2 focus:ring-[#ee4d2d] text-gray-700 placeholder-gray-500"
                 />
 
                 <div className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-500 pointer-events-none">
@@ -177,7 +177,7 @@ export default function LoginPage() {
               <div className="text-center">
                 <Link
                   to="/forgot-password"
-                  className="text-sm font-medium text-gray-600 hover:text-[#F15A24] hover:underline"
+                  className="text-sm font-medium text-gray-600 hover:text-[#ee4d2d] hover:underline"
                 >
                   {t("login.forgotPassword")}
                 </Link>
@@ -198,7 +198,7 @@ export default function LoginPage() {
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="w-full bg-[#F15A24] text-white font-semibold py-4 rounded-lg shadow-lg hover:bg-[#D94A1B] transition-all text-base sm:text-lg mt-4 disabled:opacity-70"
+                className="w-full bg-[#ee4d2d] text-white font-semibold py-4 rounded-lg shadow-lg hover:bg-[#d73211] transition-all text-base sm:text-lg mt-4 disabled:opacity-70"
               >
                 {isSubmitting ? t("login.submitting") : t("login.submit")}
               </button>
@@ -213,7 +213,7 @@ export default function LoginPage() {
             {t("login.noAccount")}{" "}
             <Link
               to="/register"
-              className="text-[#F15A24] font-bold hover:underline"
+              className="text-[#ee4d2d] font-bold hover:underline"
             >
               {t("login.registerButton")}
             </Link>

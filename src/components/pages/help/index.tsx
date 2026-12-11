@@ -28,7 +28,7 @@ const SupportSection = () => {
             {t("section.ticketDesc")}
           </p>
 
-          <span className="text-blue-700 font-medium">
+          <span className="text-brand-600 font-medium">
             {t("section.ticketAction")}
           </span>
         </SupportCard>
@@ -43,7 +43,7 @@ const SupportSection = () => {
             {t("section.chatDesc")}
           </p>
 
-          <span className="text-blue-700 font-medium">
+          <span className="text-brand-600 font-medium">
             {t("section.chatAction")}
           </span>
         </SupportCard>
@@ -58,7 +58,7 @@ const SupportSection = () => {
             {t("section.mySupportDesc")}
           </p>
 
-          <span className="text-blue-700 font-medium">
+          <span className="text-brand-600 font-medium">
             {t("section.mySupportAction")}
           </span>
         </SupportCard>

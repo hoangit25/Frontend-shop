@@ -318,7 +318,7 @@ export const ChatDashboard = () => {
           <button
             type="button"
             onClick={() => setShowSidebar(false)}
-            className="flex w-full cursor-pointer items-center gap-3 border-l-4 border-blue-600 bg-white px-4 py-4 text-left transition hover:bg-blue-50/50 lg:gap-4 lg:px-6"
+            className="flex w-full cursor-pointer items-center gap-3 border-l-4 border-brand-500 bg-white px-4 py-4 text-left transition hover:bg-brand-50/50 lg:gap-4 lg:px-6"
           >
             <div className="relative shrink-0">
               <img
@@ -410,7 +410,7 @@ export const ChatDashboard = () => {
               className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-semibold ${
                 isResolved
                   ? "border-green-200 bg-green-50 text-green-700"
-                  : "border-blue-200 bg-blue-50 text-blue-700"
+                  : "border-brand-200 bg-brand-50 text-brand-600"
               }`}
             >
               <Check size={13} />
@@ -427,7 +427,7 @@ export const ChatDashboard = () => {
         >
           {isLoadingMore && (
             <div className="flex justify-center py-2">
-              <Loader2 size={18} className="animate-spin text-blue-600" />
+              <Loader2 size={18} className="animate-spin text-brand-500" />
             </div>
           )}
 
@@ -439,7 +439,7 @@ export const ChatDashboard = () => {
 
           {isLoading ? (
             <div className="flex h-full items-center justify-center">
-              <Loader2 size={28} className="animate-spin text-blue-600" />
+              <Loader2 size={28} className="animate-spin text-brand-500" />
             </div>
           ) : messages.length === 0 ? (
             <div className="flex h-full flex-col items-center justify-center text-center text-gray-400">
@@ -461,7 +461,7 @@ export const ChatDashboard = () => {
                   <div
                     className={`max-w-[80%] sm:max-w-[65%] rounded-2xl px-4 py-2.5 text-sm shadow-xs ${
                       isUser
-                        ? "bg-blue-600 text-white rounded-br-sm"
+                        ? "bg-brand-500 text-white rounded-br-sm"
                         : "bg-gray-100 text-gray-800 rounded-bl-sm"
                     }`}
                   >
@@ -542,7 +542,7 @@ export const ChatDashboard = () => {
           <div className="flex items-end gap-2">
             <label className="cursor-pointer rounded-lg p-2 text-gray-500 hover:bg-gray-100">
               {isUploading ? (
-                <Loader2 size={18} className="animate-spin text-blue-600" />
+                <Loader2 size={18} className="animate-spin text-brand-500" />
               ) : (
                 <ImageIcon size={18} />
               )}
@@ -562,14 +562,14 @@ export const ChatDashboard = () => {
               onChange={handleTextareaChange}
               onKeyDown={handleKeyDown}
               placeholder={t("chat.inputPlaceholder")}
-              className="max-h-[120px] flex-1 resize-none rounded-xl border border-gray-200 bg-gray-50 px-3.5 py-2.5 text-sm outline-none focus:border-blue-500 focus:bg-white"
+              className="max-h-[120px] flex-1 resize-none rounded-xl border border-gray-200 bg-gray-50 px-3.5 py-2.5 text-sm outline-none focus:border-brand-500 focus:bg-white"
             />
 
             <button
               type="button"
               onClick={handleSendMessage}
               disabled={isSending || isUploading || (!inputValue.trim() && pendingAttachments.length === 0)}
-              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-600 text-white transition hover:bg-blue-700 disabled:opacity-50"
+              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-500 text-white transition hover:bg-brand-600 disabled:opacity-50"
               aria-label={t("chat.sendAria")}
             >
               {isSending ? <Loader2 size={16} className="animate-spin" /> : <Send size={16} />}

@@ -128,13 +128,13 @@ export default function Categories() {
 
         {/* Header */}
         <div className="px-3 sm:px-4 py-3 sm:py-4 border-b border-gray-100 flex items-center justify-between">
-          <h2 className="text-[#e64b35] uppercase font-bold text-xs sm:text-sm tracking-wider">
+          <h2 className="text-brand-500 uppercase font-bold text-xs sm:text-sm tracking-wider">
             {t("categories.title")}
           </h2>
 
           <Link
             to="/products"
-            className="flex items-center gap-1 text-orange-500 hover:text-orange-600 text-xs font-medium transition-colors"
+            className="flex items-center gap-1 text-brand-500 hover:text-brand-600 text-xs font-medium transition-colors"
           >
             {t("categories.viewAll")}
             <ChevronRight size={14} />
@@ -243,7 +243,7 @@ export default function Categories() {
                         justify-start
                         gap-2
                         cursor-pointer
-                        hover:bg-orange-50/30
+                        hover:bg-brand-50/30
                         transition-colors
                         group/item
                       "
@@ -256,14 +256,14 @@ export default function Categories() {
                           md:w-16 md:h-16
                           lg:w-20 lg:h-20
                           rounded-2xl
-                          bg-[#FFF1ED]
-                          border border-orange-100
+                          bg-brand-50
+                          border border-brand-200
                           flex items-center justify-center
                           shrink-0
                           shadow-sm
                           transition-all duration-300 ease-out
-                          group-hover/item:bg-[#F04B35]
-                          group-hover/item:border-[#F04B35]
+                          group-hover/item:bg-brand-500
+                          group-hover/item:border-brand-500
                           group-hover/item:shadow-md
                           group-hover/item:scale-105
                         "
@@ -272,7 +272,7 @@ export default function Categories() {
                           size={20}
                           strokeWidth={1.7}
                           className="
-                            text-[#F04B35]
+                            text-brand-500
                             transition-colors duration-300
                             group-hover/item:text-white
                             sm:w-5 sm:h-5
@@ -299,7 +299,7 @@ export default function Categories() {
                           flex items-center justify-center
                           break-words
                           transition-colors duration-200
-                          group-hover/item:text-[#e64b35]
+                          group-hover/item:text-brand-500
                         "
                       >
                         {category.name}

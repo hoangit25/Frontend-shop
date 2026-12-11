@@ -167,7 +167,7 @@ export default function Navbar() {
           >
             <i className="fas fa-shopping-cart text-xl sm:text-2xl" />
             {totalQuantity > 0 && (
-              <span className="absolute -top-1.5 right-0 sm:right-1 bg-white text-orange-600 font-bold text-[10px] sm:text-xs rounded-full h-4 sm:h-5 min-w-[16px] sm:min-w-[20px] px-1 flex items-center justify-center shadow-md border border-orange-200">
+              <span className="absolute -top-1.5 right-0 sm:right-1 bg-white text-brand-600 font-bold text-[10px] sm:text-xs rounded-full h-4 sm:h-5 min-w-[16px] sm:min-w-[20px] px-1 flex items-center justify-center shadow-md border border-brand-200">
                 {totalQuantity > 99 ? "99+" : totalQuantity}
               </span>
             )}
