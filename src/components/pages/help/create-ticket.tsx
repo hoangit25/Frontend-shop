@@ -133,13 +133,13 @@ export default function CreateSupportTicketPage() {
           </h2>
           <p className="mt-2 text-sm text-gray-600">
             {t("createTicket.ticketCodeLabel")}{" "}
-            <span className="font-bold text-blue-600">{createdTicket.ticketNumber}</span>
+            <span className="font-bold text-brand-600">{createdTicket.ticketNumber}</span>
           </p>
           <div className="mt-6 flex flex-wrap justify-center gap-3">
             <button
               type="button"
               onClick={() => navigate(`/account/support/${createdTicket._id}`)}
-              className="rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-blue-700"
+              className="rounded-lg bg-brand-500 px-5 py-2.5 text-sm font-semibold text-white hover:bg-brand-600"
             >
               {t("createTicket.viewTicket")}
             </button>
@@ -159,7 +159,7 @@ export default function CreateSupportTicketPage() {
     <div className="mx-auto max-w-3xl px-4 py-10">
       <Link
         to="/help"
-        className="inline-flex items-center gap-1.5 text-sm font-medium text-gray-600 hover:text-blue-600"
+        className="inline-flex items-center gap-1.5 text-sm font-medium text-gray-600 hover:text-brand-600"
       >
         <ArrowLeft size={16} />
         <span>{t("createTicket.backToHelp")}</span>
@@ -187,7 +187,7 @@ export default function CreateSupportTicketPage() {
               value={subject}
               onChange={(e) => setSubject(e.target.value)}
               placeholder={t("createTicket.subjectPlaceholder")}
-              className="w-full rounded-lg border border-gray-300 px-3.5 py-2.5 text-sm outline-none focus:border-blue-500"
+              className="w-full rounded-lg border border-gray-300 px-3.5 py-2.5 text-sm outline-none focus:border-brand-500"
             />
             {fieldErrors.subject && (
               <p className="mt-1 text-xs text-red-600">{fieldErrors.subject}</p>
@@ -202,7 +202,7 @@ export default function CreateSupportTicketPage() {
               <select
                 value={categoryId}
                 onChange={(e) => setCategoryId(e.target.value)}
-                className="w-full rounded-lg border border-gray-300 px-3.5 py-2.5 text-sm outline-none focus:border-blue-500 bg-white"
+                className="w-full rounded-lg border border-gray-300 px-3.5 py-2.5 text-sm outline-none focus:border-brand-500 bg-white"
               >
                 {categories.map((cat) => (
                   <option key={cat._id} value={cat._id}>
@@ -222,7 +222,7 @@ export default function CreateSupportTicketPage() {
               <select
                 value={relatedOrderId}
                 onChange={(e) => setRelatedOrderId(e.target.value)}
-                className="w-full rounded-lg border border-gray-300 px-3.5 py-2.5 text-sm outline-none focus:border-blue-500 bg-white"
+                className="w-full rounded-lg border border-gray-300 px-3.5 py-2.5 text-sm outline-none focus:border-brand-500 bg-white"
               >
                 <option value="">{t("createTicket.orderNone")}</option>
                 {orders.map((o) => (
@@ -243,7 +243,7 @@ export default function CreateSupportTicketPage() {
               value={description}
               onChange={(e) => setDescription(e.target.value)}
               placeholder={t("createTicket.descriptionPlaceholder")}
-              className="w-full rounded-lg border border-gray-300 px-3.5 py-2.5 text-sm outline-none focus:border-blue-500"
+              className="w-full rounded-lg border border-gray-300 px-3.5 py-2.5 text-sm outline-none focus:border-brand-500"
             />
             {fieldErrors.description && (
               <p className="mt-1 text-xs text-red-600">{fieldErrors.description}</p>
@@ -254,9 +254,9 @@ export default function CreateSupportTicketPage() {
             <label className="block text-sm font-semibold text-gray-700 mb-1.5">
               {t("createTicket.attachmentsLabel")}
             </label>
-            <label className="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-dashed border-gray-300 bg-gray-50 px-4 py-2.5 text-xs font-medium text-gray-600 hover:border-blue-500 hover:text-blue-600">
+            <label className="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-dashed border-gray-300 bg-gray-50 px-4 py-2.5 text-xs font-medium text-gray-600 hover:border-brand-500 hover:text-brand-600">
               {isUploading ? (
-                <Loader2 size={15} className="animate-spin text-blue-600" />
+                <Loader2 size={15} className="animate-spin text-brand-500" />
               ) : (
                 <Paperclip size={15} />
               )}
@@ -300,7 +300,7 @@ export default function CreateSupportTicketPage() {
             <button
               type="submit"
               disabled={isSubmitting || isUploading}
-              className="inline-flex items-center gap-2 rounded-lg bg-blue-600 px-6 py-2.5 text-sm font-semibold text-white hover:bg-blue-700 disabled:opacity-50"
+              className="inline-flex items-center gap-2 rounded-lg bg-brand-500 px-6 py-2.5 text-sm font-semibold text-white hover:bg-brand-600 disabled:opacity-50"
             >
               {isSubmitting ? <Loader2 size={16} className="animate-spin" /> : <Send size={16} />}
               <span>{t("createTicket.submit")}</span>

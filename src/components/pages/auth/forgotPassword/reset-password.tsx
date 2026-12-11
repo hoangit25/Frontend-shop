@@ -9,12 +9,12 @@ interface PasswordResetProps {
 export default function PasswordReset({ onConfirm }: PasswordResetProps) {
   const { t } = useTranslation("auth");
   return (
-    <main className="min-h-screen w-full bg-white flex items-center justify-center px-4 py-8 sm:px-6 lg:px-8">
+    <main className="min-h-screen w-full bg-[#f9f4f4] flex items-center justify-center px-4 py-8 sm:px-6 lg:px-8">
       <div className="w-full max-w-[440px] mx-auto">
         {/* Success Icon */}
         <div className="flex justify-center mb-8 sm:mb-10">
           <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-orange-50 flex items-center justify-center">
-            <div className="w-11 h-11 sm:w-14 sm:h-14 rounded-full bg-[#F15A24] flex items-center justify-center shadow-sm">
+            <div className="w-11 h-11 sm:w-14 sm:h-14 rounded-full bg-[#ee4d2d] flex items-center justify-center shadow-sm">
               <Check
                 className="w-6 h-6 sm:w-8 sm:h-8 text-white"
                 strokeWidth={3}
@@ -42,8 +42,8 @@ export default function PasswordReset({ onConfirm }: PasswordResetProps) {
               onClick={onConfirm}
               className="
                 w-full
-                bg-[#F15A24]
-                hover:bg-[#D94A1B]
+                bg-[#ee4d2d]
+                hover:bg-[#d73211]
                 active:scale-[0.98]
                 text-white
                 py-3.5 sm:py-4
@@ -66,8 +66,8 @@ export default function PasswordReset({ onConfirm }: PasswordResetProps) {
               to="/login"
               className="
                 w-full
-                bg-[#F15A24]
-                hover:bg-[#D94A1B]
+                bg-[#ee4d2d]
+                hover:bg-[#d73211]
                 active:scale-[0.98]
                 text-white
                 text-center

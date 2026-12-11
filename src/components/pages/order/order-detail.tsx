@@ -150,7 +150,7 @@ export default function OrderDetailPage() {
   const bankCode = payment?.bankCode || order.bankCode || "";
 
   return (
-    <div className="min-h-screen bg-[#f8fafc] px-4 py-8 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-[#f9f4f4] px-4 py-8 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-5xl">
         {/* Top Navigation */}
         <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
@@ -200,7 +200,7 @@ export default function OrderDetailPage() {
                   type="button"
                   onClick={handlePayNow}
                   disabled={isPaying}
-                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#ee4d2d] to-[#ff5722] px-5 py-3 text-xs font-bold text-white shadow-sm shadow-orange-500/20 transition hover:from-[#d73211] hover:to-[#ee4d2d]"
+                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#ee4d2d] to-[#ff7337] px-5 py-3 text-xs font-bold text-white shadow-sm shadow-orange-500/20 transition hover:from-[#d73211] hover:to-[#ee4d2d]"
                 >
                   {isPaying ? (
                     <>

@@ -104,12 +104,12 @@ export default function PasswordResetForm({
   };
 
   return (
-    <main className="min-h-screen w-full bg-white flex items-center justify-center px-4 py-8 sm:px-6 lg:px-8">
+    <main className="min-h-screen w-full bg-[#f9f4f4] flex items-center justify-center px-4 py-8 sm:px-6 lg:px-8">
       <div className="w-full max-w-[460px] mx-auto">
         {/* Lock Icon */}
         <div className="flex justify-center mb-8 sm:mb-10">
           <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-orange-50 flex items-center justify-center">
-            <div className="w-11 h-11 sm:w-14 sm:h-14 rounded-full bg-[#F15A24] flex items-center justify-center shadow-sm">
+            <div className="w-11 h-11 sm:w-14 sm:h-14 rounded-full bg-[#ee4d2d] flex items-center justify-center shadow-sm">
               <LockKeyhole
                 className="w-6 h-6 sm:w-7 sm:h-7 text-white"
                 strokeWidth={2.5}
@@ -164,8 +164,8 @@ export default function PasswordResetForm({
                   placeholder:text-gray-400
                   outline-none
                   transition-all duration-200
-                  focus:border-[#F15A24]
-                  focus:ring-2 focus:ring-[#F15A24]/10
+                  focus:border-[#ee4d2d]
+                  focus:ring-2 focus:ring-[#ee4d2d]/10
                 "
               />
 
@@ -174,7 +174,7 @@ export default function PasswordResetForm({
                 onClick={() => setShowPassword(!showPassword)}
                 className="
                   absolute right-4 top-1/2 -translate-y-1/2
-                  text-gray-400 hover:text-[#F15A24]
+                  text-gray-400 hover:text-[#ee4d2d]
                   transition-colors cursor-pointer
                 "
               >
@@ -245,8 +245,8 @@ export default function PasswordResetForm({
                   placeholder:text-gray-400
                   outline-none
                   transition-all duration-200
-                  focus:border-[#F15A24]
-                  focus:ring-2 focus:ring-[#F15A24]/10
+                  focus:border-[#ee4d2d]
+                  focus:ring-2 focus:ring-[#ee4d2d]/10
                 "
               />
 
@@ -255,7 +255,7 @@ export default function PasswordResetForm({
                 onClick={() => setShowConfirmPassword(!showConfirmPassword)}
                 className="
                   absolute right-4 top-1/2 -translate-y-1/2
-                  text-gray-400 hover:text-[#F15A24]
+                  text-gray-400 hover:text-[#ee4d2d]
                   transition-colors cursor-pointer
                 "
               >
@@ -306,7 +306,7 @@ export default function PasswordResetForm({
               transition-all duration-200
               ${
                 isFormValid && !isSubmitting
-                  ? "bg-[#F15A24] hover:bg-[#D94A1B] active:scale-[0.99] shadow-md shadow-orange-500/20 cursor-pointer"
+                  ? "bg-[#ee4d2d] hover:bg-[#d73211] active:scale-[0.99] shadow-md shadow-orange-500/20 cursor-pointer"
                   : "bg-gray-200 text-gray-400 cursor-not-allowed"
               }
             `}

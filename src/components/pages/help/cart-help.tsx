@@ -22,7 +22,7 @@ const SupportCard = ({
       {/* Header */}
       <div className="flex items-center justify-between gap-3 p-4 border-b border-gray-100 group">
         <div className="flex items-center gap-3 min-w-0">
-          <span className="text-blue-900 shrink-0">
+          <span className="text-brand-500 shrink-0">
             {icon}
           </span>
 

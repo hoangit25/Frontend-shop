@@ -5,7 +5,7 @@ import { useTranslation } from 'react-i18next';
 export const Footer: React.FC = () => {
   const { t } = useTranslation('common');
   return (
-    <footer className="w-full bg-[#e64a19] text-white py-12 px-6 md:px-16 mt-auto border-t border-orange-700">
+    <footer className="w-full bg-brand-500 text-white py-12 px-6 md:px-16 mt-auto border-t border-brand-700">
       <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12 pl-0 md:pl-32">
         {/* Column 1: Customer Services */}
         <div className="flex flex-col space-y-4">

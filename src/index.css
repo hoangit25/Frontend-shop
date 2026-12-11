@@ -1,2 +1,63 @@
+@import url("https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap");
 @import "tailwindcss";
+
+/* ==========================================================================
+   DESIGN TOKENS — Bảng màu thương hiệu dùng chung toàn hệ thống.
+   Tông màu được lấy chuẩn từ TRANG CHỦ:
+     - Primary        : #ee4d2d (nút, giá, tiêu đề, viền nhấn)
+     - Primary dark   : #d73211 (hover / active)
+     - Primary light  : #ff7337 (điểm cuối gradient banner)
+     - Primary soft   : #fff1ed (nền nhấn nhẹ)
+     - Primary border : #ffd8cc (viền nhấn nhẹ)
+     - Page background: #f9f4f4 (nền toàn site)
+   ========================================================================== */
+@theme {
+  /* ── Dải màu brand đầy đủ ───────────────────────────────────────────── */
+  --color-brand-50: #fff4f1;
+  --color-brand-100: #ffe3db;
+  --color-brand-200: #ffc7b7;
+  --color-brand-300: #ffa189;
+  --color-brand-400: #ff7357;
+  --color-brand-500: #ee4d2d;
+  --color-brand-600: #d73211;
+  --color-brand-700: #b32a0e;
+  --color-brand-800: #8f230c;
+  --color-brand-900: #6e1c0a;
+
+  /* ── Alias ngắn gọn ─────────────────────────────────────────────────── */
+  --color-brand: #ee4d2d;
+  --color-brand-dark: #d73211;
+  --color-brand-light: #ff7337;
+  --color-brand-soft: #fff1ed;
+  --color-brand-border: #ffd8cc;
+
+  /* ── Ghi đè dải "orange" của Tailwind về đúng tông brand ──────────────
+     Nhờ vậy mọi class orange-* sẵn có trong codebase tự động đồng bộ màu
+     với trang chủ mà không cần sửa từng component.                       */
+  --color-orange-50: #fff4f1;
+  --color-orange-100: #ffe3db;
+  --color-orange-200: #ffc7b7;
+  --color-orange-300: #ffa189;
+  --color-orange-400: #ff7357;
+  --color-orange-500: #ee4d2d;
+  --color-orange-600: #d73211;
+  --color-orange-700: #b32a0e;
+  --color-orange-800: #8f230c;
+  --color-orange-900: #6e1c0a;
+  --color-orange-950: #5c1708;
+}
+
+/* Nền trang + font dùng chung cho toàn bộ ứng dụng.
+   Khai báo tại đây (index.css luôn được import trong main.tsx) để cả những
+   trang không dùng LayoutDefault (đăng nhập / đăng ký / quên mật khẩu)
+   cũng có cùng nền và font với trang chủ. */
+html,
+body {
+  background-color: #f9f4f4;
+}
+
+body {
+  font-family: "Roboto", sans-serif;
+  margin: 0;
+}
 

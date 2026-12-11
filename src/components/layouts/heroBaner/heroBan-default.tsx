@@ -177,7 +177,7 @@ export default function HeroBanner() {
                           className="h-full w-full object-cover"
                         />
 
-                        <div className="absolute inset-0 flex items-center bg-gradient-to-r from-orange-700/90 via-orange-600/50 to-transparent px-4 text-white sm:px-8 lg:px-12">
+                        <div className="absolute inset-0 flex items-center bg-gradient-to-r from-brand-700/90 via-brand-500/50 to-transparent px-4 text-white sm:px-8 lg:px-12">
                           <div className="space-y-1 sm:space-y-2">
                             {slide.title && (
                               <h2 className="text-3xl font-black italic sm:text-5xl lg:text-6xl">
@@ -186,7 +186,7 @@ export default function HeroBanner() {
                             )}
 
                             {slide.date && (
-                              <p className="inline-block bg-white px-2 py-1 text-[10px] font-bold text-orange-600 sm:text-sm">
+                              <p className="inline-block bg-white px-2 py-1 text-[10px] font-bold text-brand-600 sm:text-sm">
                                 {slide.date}
                               </p>
                             )}
@@ -238,7 +238,7 @@ export default function HeroBanner() {
                 className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"
               />
 
-              <div className="absolute inset-0 flex flex-col justify-center bg-red-500/70 p-2 text-white transition-colors duration-300 group-hover:bg-red-500/60 sm:p-3">
+              <div className="absolute inset-0 flex flex-col justify-center bg-brand-500/75 p-2 text-white transition-colors duration-300 group-hover:bg-brand-500/65 sm:p-3">
                 <p className="text-[10px] font-bold sm:text-xs">
                   {t("hero.shopeeHome")}
                 </p>
@@ -261,8 +261,8 @@ export default function HeroBanner() {
                 className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"
               />
 
-              <div className="absolute inset-0 flex flex-col justify-center bg-sky-500/70 p-2 text-white transition-colors duration-300 group-hover:bg-sky-500/60 sm:p-3">
-                <span className="w-fit bg-red-600 px-1 text-[10px] font-bold">
+              <div className="absolute inset-0 flex flex-col justify-center bg-brand-700/70 p-2 text-white transition-colors duration-300 group-hover:bg-brand-700/60 sm:p-3">
+                <span className="w-fit bg-brand-900 px-1 text-[10px] font-bold">
                   {t("hero.liveBadge")}
                 </span>
 

@@ -228,7 +228,7 @@ const ProductDetail = () => {
     return (
       <div className="w-full min-h-screen bg-white">
         <div className="mx-auto w-full max-w-[1440px] flex flex-col lg:flex-row animate-pulse">
-          <div className="w-full lg:w-1/2 bg-[#f8f8f8] p-10 min-h-[480px] flex flex-col items-center justify-center">
+          <div className="w-full lg:w-1/2 bg-[#f9f4f4] p-10 min-h-[480px] flex flex-col items-center justify-center">
             <div className="w-72 sm:w-96 h-72 sm:h-96 bg-gray-200 rounded-2xl" />
           </div>
           <div className="w-full lg:w-1/2 p-8 sm:p-12 space-y-5">
@@ -290,11 +290,11 @@ const ProductDetail = () => {
       {/* Breadcrumb */}
       <div className="w-full max-w-[1600px] mx-auto px-3 sm:px-5 lg:px-8 pt-3 sm:pt-4 pb-3">
         <nav className="flex flex-wrap items-center gap-2 text-[11px] sm:text-xs text-gray-500">
-          <Link to="/" className="hover:text-[#F15A24] transition-colors shrink-0">
+          <Link to="/" className="hover:text-brand-500 transition-colors shrink-0">
             {t("detail.home")}
           </Link>
           <i className="fas fa-chevron-right text-[9px] text-gray-400" />
-          <Link to="/products" className="hover:text-[#F15A24] transition-colors shrink-0">
+          <Link to="/products" className="hover:text-brand-500 transition-colors shrink-0">
             {t("detail.products")}
           </Link>
           <i className="fas fa-chevron-right text-[9px] text-gray-400" />
@@ -310,7 +310,7 @@ const ProductDetail = () => {
         {/* Left Section: Image Gallery */}
         <div className="
       w-full min-w-0
-      bg-[#f8f8f8]
+      bg-[#f9f4f4]
       flex flex-col items-center justify-center
       relative
       px-3 py-5
@@ -325,9 +325,9 @@ const ProductDetail = () => {
           sm:top-5 sm:right-5
           lg:top-6 lg:right-6
           w-11 h-11 sm:w-14 sm:h-14
-          rounded-full bg-[#f0f48b]
+          rounded-full bg-brand-500
           flex flex-col items-center justify-center
-          text-[10px] sm:text-xs font-bold tracking-wider text-gray-900 shadow-sm
+          text-[10px] sm:text-xs font-bold tracking-wider text-white shadow-sm
         ">
               <span>{t("detail.sale")}</span>
               <span>-{Math.round(discount)}%</span>
@@ -374,7 +374,7 @@ const ProductDetail = () => {
                   w-12 h-12 sm:w-14 sm:h-14
                   rounded-lg overflow-hidden border-2 transition-all
                   ${activeImageIndex === index
-                        ? "border-[#F15A24] shadow-sm scale-105"
+                        ? "border-brand-500 shadow-sm scale-105"
                         : "border-transparent opacity-60 hover:opacity-100"
                       }
                 `}
@@ -399,8 +399,8 @@ const ProductDetail = () => {
                     className={`
                   w-2 h-2 rounded-full transition-colors
                   ${index === activeImageIndex
-                        ? "bg-[#F15A24]"
-                        : "border border-[#F15A24]"
+                        ? "bg-brand-500"
+                        : "border border-brand-500"
                       }
                 `}
                   />
@@ -429,7 +429,7 @@ const ProductDetail = () => {
           sm:text-2xl
           md:text-3xl
           xl:text-4xl
-          font-bold text-[#F15A24]
+          font-bold text-brand-500
           mb-2 leading-tight
           break-words
         ">
@@ -443,7 +443,7 @@ const ProductDetail = () => {
                 <span className="mx-1 font-semibold text-gray-900">
                   {product.brand || t("detail.brandDefault")}
                 </span>
-                <span className="mx-1 text-[#F15A24]">♡</span>
+                <span className="mx-1 text-brand-500">♡</span>
               </p>
 
               {product.rating !== undefined && product.rating > 0 && (
@@ -471,7 +471,7 @@ const ProductDetail = () => {
         ">
               <span className="
             text-xl sm:text-2xl md:text-3xl
-            font-bold text-[#F15A24]
+            font-bold text-brand-500
           ">
                 {formatPrice(price)}
               </span>
@@ -525,7 +525,7 @@ const ProductDetail = () => {
                               rounded-full border-2 transition-all
                               flex items-center justify-center
                               ${isSelected
-                                    ? "ring-2 ring-offset-2 ring-[#F15A24] border-white scale-110 shadow-md"
+                                    ? "ring-2 ring-offset-2 ring-brand-500 border-white scale-110 shadow-md"
                                     : "border-gray-200 hover:scale-105"
                                   }
                             `}
@@ -554,7 +554,7 @@ const ProductDetail = () => {
                               rounded-lg text-xs sm:text-sm font-medium
                               border transition-all
                               ${isSelected
-                                    ? "border-[#F15A24] bg-orange-50 text-[#F15A24] font-semibold shadow-xs"
+                                    ? "border-[#ee4d2d] bg-orange-50 text-brand-500 font-semibold shadow-xs"
                                     : "border-gray-200 bg-white text-gray-700 hover:border-orange-300 hover:bg-gray-50"
                                   }
                             `}
@@ -583,9 +583,9 @@ const ProductDetail = () => {
               inline-flex items-center
               px-3 py-1.5
               rounded-md text-xs font-medium
-              bg-[#dbf9e2] text-[#22c55e]
+              bg-emerald-50 text-emerald-600
             ">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#22c55e] mr-2" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 mr-2" />
                   {t("detail.inStock", { count: stock })}
                 </span>
               ) : (
@@ -624,7 +624,7 @@ const ProductDetail = () => {
             mb-5 sm:mb-6
           ">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="text-xs sm:text-sm font-medium text-[#F15A24] mr-1">
+                  <span className="text-xs sm:text-sm font-medium text-brand-500 mr-1">
                     {t("detail.tags")}
                   </span>
                   {product.tags.map((tag, idx) => (
@@ -670,7 +670,7 @@ const ProductDetail = () => {
                   onClick={() => setQuantity((prev) => Math.max(1, prev - 1))}
                   className="
                 text-gray-500
-                hover:text-[#F15A24]
+                hover:text-brand-500
                 disabled:opacity-40 disabled:cursor-not-allowed
                 transition-colors
               "
@@ -689,7 +689,7 @@ const ProductDetail = () => {
                   onClick={() => setQuantity((prev) => prev + 1)}
                   className="
                 text-gray-500
-                hover:text-[#F15A24]
+                hover:text-brand-500
                 disabled:opacity-40 disabled:cursor-not-allowed
                 transition-colors
               "
@@ -705,13 +705,13 @@ const ProductDetail = () => {
                 onClick={handleAddToCart}
                 className="
               flex-1 min-w-0
-              bg-[#F15A24] text-white
+              bg-brand-500 text-white
               py-3 sm:py-3.5
               px-4 sm:px-6
               rounded-full
               font-medium
               text-sm sm:text-base
-              hover:bg-[#d94a18]
+              hover:bg-brand-600
               disabled:opacity-50 disabled:cursor-not-allowed
               active:scale-[0.98]
               transition-all duration-200

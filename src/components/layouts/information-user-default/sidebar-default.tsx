@@ -49,7 +49,7 @@ const Sidebar = () => {
         to="/"
         className="flex h-20 items-center gap-2 px-6 transition hover:opacity-85"
       >
-        <div className="flex h-9 w-9 items-center justify-center rounded-full bg-orange-600 text-white shadow-sm">
+        <div className="flex h-9 w-9 items-center justify-center rounded-full bg-brand-500 text-white shadow-sm">
           <ShoppingBag size={20} />
         </div>
 
@@ -74,7 +74,7 @@ const Sidebar = () => {
                 to={item.path}
                 className={({ isActive }) =>
                   `flex items-center gap-3 border-l-4 px-6 py-3 text-sm font-medium transition-colors ${isActive
-                    ? "border-green-600 bg-green-50 text-green-700"
+                    ? "border-brand-500 bg-brand-50 text-brand-600"
                     : "border-transparent text-gray-600 hover:bg-gray-50 hover:text-gray-900"
                   }`
                 }
@@ -96,7 +96,7 @@ const Sidebar = () => {
             to="/orders"
             className={({ isActive }) =>
               `flex items-center gap-3 border-l-4 px-6 py-3 text-sm font-medium transition-colors ${isActive
-                ? "border-green-600 bg-green-50 text-green-700"
+                ? "border-brand-500 bg-brand-50 text-brand-600"
                 : "border-transparent text-gray-600 hover:bg-gray-50 hover:text-gray-900"
               }`
             }

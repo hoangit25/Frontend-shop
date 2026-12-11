@@ -296,7 +296,7 @@ export default function CheckoutPage() {
     "w-full h-11 px-3.5 rounded-xl border border-gray-200 bg-gray-50/60 text-sm text-gray-800 placeholder:text-gray-400 outline-none transition-all duration-200 focus:border-orange-500 focus:bg-white focus:ring-2 focus:ring-orange-500/10";
 
   return (
-    <div className="min-h-screen w-full bg-[#f8fafc] px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
+    <div className="min-h-screen w-full bg-[#f9f4f4] px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
       {/* Header */}
       <header className="mx-auto mb-8 flex w-full max-w-7xl items-center justify-between">
         <Link
@@ -954,7 +954,7 @@ export default function CheckoutPage() {
             <button
               type="submit"
               disabled={checkoutItems.length === 0 || isSubmitting}
-              className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#ee4d2d] to-[#ff5722] px-5 py-3.5 text-sm font-bold text-white shadow-md shadow-orange-500/20 transition-all duration-200 hover:from-[#d73211] hover:to-[#ee4d2d] hover:shadow-lg hover:shadow-orange-500/30 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-50"
+              className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#ee4d2d] to-[#ff7337] px-5 py-3.5 text-sm font-bold text-white shadow-md shadow-orange-500/20 transition-all duration-200 hover:from-[#d73211] hover:to-[#ee4d2d] hover:shadow-lg hover:shadow-orange-500/30 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-50"
             >
               {isSubmitting ? (
                 <>

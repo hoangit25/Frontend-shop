@@ -73,14 +73,14 @@ export default function MySupportPage() {
 
           <Link
             to="/chat"
-            className="rounded-lg border border-blue-200 bg-blue-50 px-4 py-2 text-sm font-semibold text-blue-700 hover:bg-blue-100"
+            className="rounded-lg border border-brand-200 bg-brand-50 px-4 py-2 text-sm font-semibold text-brand-600 hover:bg-brand-100"
           >
             {t("mySupport.liveChat")}
           </Link>
 
           <Link
             to="/help/contact"
-            className="inline-flex items-center gap-1.5 rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-700"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-brand-500 px-4 py-2 text-sm font-semibold text-white hover:bg-brand-600"
           >
             <Plus size={16} />
             <span>{t("mySupport.createNew")}</span>
@@ -101,7 +101,7 @@ export default function MySupportPage() {
               }}
               className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
                 statusFilter === st
-                  ? "bg-blue-600 text-white"
+                  ? "bg-brand-500 text-white"
                   : "bg-gray-100 text-gray-600 hover:bg-gray-200"
               }`}
             >
@@ -120,7 +120,7 @@ export default function MySupportPage() {
               setPage(1);
             }}
             placeholder={t("mySupport.searchPlaceholder")}
-            className="w-full rounded-lg border border-gray-300 pl-9 pr-3 py-1.5 text-sm outline-none focus:border-blue-500"
+            className="w-full rounded-lg border border-gray-300 pl-9 pr-3 py-1.5 text-sm outline-none focus:border-brand-500"
           />
         </div>
       </div>
@@ -133,7 +133,7 @@ export default function MySupportPage() {
 
       {isLoading ? (
         <div className="flex justify-center py-16">
-          <Loader2 size={28} className="animate-spin text-blue-600" />
+          <Loader2 size={28} className="animate-spin text-brand-500" />
         </div>
       ) : tickets.length === 0 ? (
         <div className="rounded-2xl border border-dashed border-gray-300 bg-white p-12 text-center text-gray-500">
@@ -141,7 +141,7 @@ export default function MySupportPage() {
           <p className="text-sm font-medium">{t("mySupport.emptyTitle")}</p>
           <Link
             to="/help/contact"
-            className="mt-3 inline-block text-sm font-semibold text-blue-600 hover:underline"
+            className="mt-3 inline-block text-sm font-semibold text-brand-600 hover:underline"
           >
             {t("mySupport.emptyAction")}
           </Link>
@@ -167,14 +167,14 @@ export default function MySupportPage() {
 
                 return (
                   <tr key={ticketItem._id} className="hover:bg-gray-50/70">
-                    <td className="px-4 py-3 font-mono text-xs font-semibold text-blue-600">
+                    <td className="px-4 py-3 font-mono text-xs font-semibold text-brand-600">
                       <Link to={`/account/support/${ticketItem._id}`} className="hover:underline">
                         {ticketItem.ticketNumber}
                       </Link>
                     </td>
 
                     <td className="px-4 py-3 font-medium text-gray-900">
-                      <Link to={`/account/support/${ticketItem._id}`} className="hover:text-blue-600">
+                      <Link to={`/account/support/${ticketItem._id}`} className="hover:text-brand-600">
                         {ticketItem.subject}
                       </Link>
                     </td>

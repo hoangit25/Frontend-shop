@@ -187,7 +187,7 @@ export default function ForgotPassword() {
 
   // Bước 1: Nhập email (Mặc định)
   return (
-    <div className="min-h-screen w-full flex items-center justify-center bg-white px-4 py-8 sm:px-6">
+    <div className="min-h-screen w-full flex items-center justify-center bg-[#f9f4f4] px-4 py-8 sm:px-6">
       <div className="w-full max-w-md">
         {/* Header */}
         <div className="space-y-3 mb-8">
@@ -227,7 +227,7 @@ export default function ForgotPassword() {
                 ${
                   error
                     ? "border-red-500 focus:border-red-500"
-                    : "border-[#e2e8f0] focus:border-[#F15A24] focus:ring-2 focus:ring-[#F15A24]/10"
+                    : "border-[#e2e8f0] focus:border-[#ee4d2d] focus:ring-2 focus:ring-[#ee4d2d]/10"
                 }`}
             />
 
@@ -238,7 +238,7 @@ export default function ForgotPassword() {
           <button
             type="submit"
             disabled={loading}
-            className={`w-full bg-[#F15A24] hover:bg-[#D94A1B] active:scale-[0.99] text-white font-bold text-base sm:text-lg py-4 sm:py-5 rounded-xl sm:rounded-2xl transition-all shadow-md shadow-orange-500/20 ${
+            className={`w-full bg-[#ee4d2d] hover:bg-[#d73211] active:scale-[0.99] text-white font-bold text-base sm:text-lg py-4 sm:py-5 rounded-xl sm:rounded-2xl transition-all shadow-md shadow-orange-500/20 ${
               loading ? "opacity-70 cursor-not-allowed" : ""
             }`}
           >
@@ -250,7 +250,7 @@ export default function ForgotPassword() {
         <div className="mt-8 text-center">
           <Link
             to="/login"
-            className="inline-flex items-center gap-2 text-sm sm:text-base font-medium text-gray-600 hover:text-[#F15A24] transition-colors"
+            className="inline-flex items-center gap-2 text-sm sm:text-base font-medium text-gray-600 hover:text-[#ee4d2d] transition-colors"
           >
             <span aria-hidden="true">←</span>
             {t("forgotPassword.backToLogin")}

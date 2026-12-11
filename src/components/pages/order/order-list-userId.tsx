@@ -177,7 +177,7 @@ const OrderListUserId: React.FC = () => {
               onClick={() => setActiveTab(tabId)}
               className={`whitespace-nowrap border-b-2 px-5 py-3 text-xs sm:text-sm font-medium transition-colors ${
                 isActive
-                  ? "border-green-600 text-green-700 font-semibold"
+                  ? "border-brand-500 text-brand-600 font-semibold"
                   : "border-transparent text-gray-500 hover:border-gray-300 hover:text-gray-700"
               }`}
             >
@@ -190,7 +190,7 @@ const OrderListUserId: React.FC = () => {
       {/* Main Order List */}
       {isLoading ? (
         <div className="flex min-h-[300px] flex-col items-center justify-center rounded-xl border border-gray-200 bg-white p-8">
-          <Loader2 className="h-8 w-8 animate-spin text-green-600" />
+          <Loader2 className="h-8 w-8 animate-spin text-brand-500" />
           <p className="mt-3 text-sm text-gray-500">
             {t("list.loading")}
           </p>
@@ -220,7 +220,7 @@ const OrderListUserId: React.FC = () => {
           </p>
           <Link
             to="/products"
-            className="mt-5 inline-flex items-center gap-2 rounded-lg bg-green-600 px-5 py-2.5 text-xs font-semibold text-white shadow-xs transition hover:bg-green-700"
+            className="mt-5 inline-flex items-center gap-2 rounded-lg bg-brand-500 px-5 py-2.5 text-xs font-semibold text-white shadow-xs transition hover:bg-brand-600"
           >
             <ShoppingBag className="h-4 w-4" />
             <span>{t("list.shopNow")}</span>
@@ -327,7 +327,7 @@ const OrderListUserId: React.FC = () => {
 
                     <div>
                       <span className="text-gray-500">{t("list.totalItems", { count: itemCount })}</span>
-                      <strong className="text-base font-bold text-green-700">
+                      <strong className="text-base font-bold text-brand-600">
                         {formatPrice(order?.pricing?.totalAmount || 0)}
                       </strong>
                     </div>
@@ -335,7 +335,7 @@ const OrderListUserId: React.FC = () => {
 
                   <Link
                     to={`/orders/${order?._id}`}
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-gray-200 bg-white px-4 py-2 text-xs font-semibold text-gray-700 shadow-xs transition hover:border-green-600 hover:text-green-700"
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-gray-200 bg-white px-4 py-2 text-xs font-semibold text-gray-700 shadow-xs transition hover:border-brand-500 hover:text-brand-600"
                   >
                     <span>{t("list.orderDetail")}</span>
                     <ArrowRight className="h-3.5 w-3.5" />

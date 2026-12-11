@@ -352,7 +352,7 @@ export default function CartPage() {
   // ── SKELETON LOADING ──
   if (isLoading) {
     return (
-      <div className="min-h-screen bg-[#f5f5f5] py-6 sm:py-8">
+      <div className="min-h-screen bg-[#f9f4f4] py-6 sm:py-8">
         <div className="mx-auto max-w-[1200px] px-3 sm:px-5 space-y-4 animate-pulse">
           <div className="h-20 bg-white rounded-sm" />
           <div className="h-12 bg-white rounded-sm" />
@@ -374,7 +374,7 @@ export default function CartPage() {
   // ── ERROR STATE ──
   if (isError) {
     return (
-      <div className="min-h-[60vh] flex flex-col items-center justify-center bg-[#f5f5f5] px-4">
+      <div className="min-h-[60vh] flex flex-col items-center justify-center bg-[#f9f4f4] px-4">
         <div className="bg-white p-8 rounded-lg shadow-xs text-center max-w-md w-full">
           <i className="fas fa-exclamation-triangle text-4xl text-orange-500 mb-3" />
           <h2 className="text-lg font-bold text-gray-800 mb-2">{t("cart.loadErrorTitle")}</h2>
@@ -394,7 +394,7 @@ export default function CartPage() {
   }
 
   return (
-    <div className="min-h-screen w-full overflow-x-hidden bg-[#f5f5f5] pb-[160px] text-gray-800">
+    <div className="min-h-screen w-full overflow-x-hidden bg-[#f9f4f4] pb-[160px] text-gray-800">
       {/* Header Giỏ Hàng Shopee Style */}
       <header className="sticky top-0 z-40 border-b border-gray-100 bg-white shadow-xs">
         <div className="mx-auto flex min-h-[60px] sm:min-h-[72px] max-w-[1200px] items-center justify-between gap-4 px-3 sm:px-5">

@@ -81,7 +81,7 @@ const RegisterPage = () => {
   };
 
   return (
-    <div className="flex w-full min-h-screen">
+    <div className="flex w-full min-h-screen bg-[#f9f4f4]">
       {/* Left Section - Registration Form */}
       <div className="w-full md:w-1/2 flex flex-col items-center justify-center px-6 sm:px-10 py-10">
         <div className="w-full max-w-md">
@@ -117,7 +117,7 @@ const RegisterPage = () => {
                   placeholder={t("register.fullNamePlaceholder")}
                   required
                   disabled={isSubmitting}
-                  className="w-full bg-[#E5E7EB] border-none rounded-lg py-3.5 px-5 pr-12 focus:ring-2 focus:ring-[#F15A24] outline-none text-gray-700 placeholder-gray-500 disabled:opacity-60"
+                  className="w-full bg-[#E5E7EB] border-none rounded-lg py-3.5 px-5 pr-12 focus:ring-2 focus:ring-[#ee4d2d] outline-none text-gray-700 placeholder-gray-500 disabled:opacity-60"
                 />
 
                 <div className="absolute inset-y-0 right-0 pr-4 flex items-center pointer-events-none">
@@ -135,7 +135,7 @@ const RegisterPage = () => {
                   placeholder={t("register.emailPlaceholder")}
                   required
                   disabled={isSubmitting}
-                  className="w-full bg-[#E5E7EB] border-none rounded-lg py-3.5 px-5 pr-12 focus:ring-2 focus:ring-[#F15A24] outline-none text-gray-700 placeholder-gray-500 disabled:opacity-60"
+                  className="w-full bg-[#E5E7EB] border-none rounded-lg py-3.5 px-5 pr-12 focus:ring-2 focus:ring-[#ee4d2d] outline-none text-gray-700 placeholder-gray-500 disabled:opacity-60"
                 />
 
                 <div className="absolute inset-y-0 right-0 pr-4 flex items-center pointer-events-none">
@@ -153,7 +153,7 @@ const RegisterPage = () => {
                   placeholder={t("register.passwordPlaceholder")}
                   required
                   disabled={isSubmitting}
-                  className="w-full bg-[#E5E7EB] border-none rounded-lg py-3.5 px-5 pr-12 focus:ring-2 focus:ring-[#F15A24] outline-none text-gray-700 placeholder-gray-500 disabled:opacity-60"
+                  className="w-full bg-[#E5E7EB] border-none rounded-lg py-3.5 px-5 pr-12 focus:ring-2 focus:ring-[#ee4d2d] outline-none text-gray-700 placeholder-gray-500 disabled:opacity-60"
                 />
 
                 <div className="absolute inset-y-0 right-0 pr-4 flex items-center pointer-events-none">
@@ -171,7 +171,7 @@ const RegisterPage = () => {
             <button
               type="submit"
               disabled={isSubmitting}
-              className="w-full bg-[#F15A24] hover:bg-[#D94A1B] text-white font-medium py-3.5 rounded-lg transition-colors mb-6 disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+              className="w-full bg-[#ee4d2d] hover:bg-[#d73211] text-white font-medium py-3.5 rounded-lg transition-colors mb-6 disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-2"
             >
               {isSubmitting ? (
                 <>
@@ -187,7 +187,7 @@ const RegisterPage = () => {
       </div>
 
       {/* Right Section - Welcome Message */}
-      <div className="hidden md:flex md:w-1/2 bg-[#F15A24] rounded-tl-[150px] rounded-bl-[150px] flex-col items-center justify-center text-white px-10">
+      <div className="hidden md:flex md:w-1/2 bg-[#ee4d2d] rounded-tl-[150px] rounded-bl-[150px] flex-col items-center justify-center text-white px-10">
         <div className="text-center">
           <h2 className="text-5xl font-bold mb-6">
             {t("register.welcomeTitle")}
@@ -200,7 +200,7 @@ const RegisterPage = () => {
           <Link
             to="/login"
             state={location.state}
-            className="border-2 border-white text-white font-medium py-3 px-16 rounded-full hover:bg-white hover:text-[#F15A24] transition-all inline-block"
+            className="border-2 border-white text-white font-medium py-3 px-16 rounded-full hover:bg-white hover:text-[#ee4d2d] transition-all inline-block"
           >
             {t("register.loginButton")}
           </Link>

@@ -138,7 +138,7 @@ const ProfilePage = () => {
   };
 
   const inputClass =
-    "w-full rounded-lg border border-gray-300 bg-white px-3.5 py-2.5 text-sm text-gray-800 outline-none transition focus:border-green-500 focus:ring-2 focus:ring-green-100 sm:max-w-md";
+    "w-full rounded-lg border border-gray-300 bg-white px-3.5 py-2.5 text-sm text-gray-800 outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-100 sm:max-w-md";
 
   return (
     <div className="mx-auto max-w-4xl overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
@@ -191,7 +191,7 @@ const ProfilePage = () => {
                   )}
                 </div>
 
-                <label className="cursor-pointer rounded-lg bg-green-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-green-700 shadow-xs">
+                <label className="cursor-pointer rounded-lg bg-brand-500 px-4 py-2 text-sm font-medium text-white transition hover:bg-brand-600 shadow-xs">
                   {t("profile.chooseImage")}
                   <input
                     type="file"
@@ -284,7 +284,7 @@ const ProfilePage = () => {
             <button
               type="submit"
               disabled={isSaving}
-              className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-green-600 px-8 py-2.5 text-sm font-medium text-white transition hover:bg-green-700 disabled:opacity-70 sm:w-auto shadow-xs"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-brand-500 px-8 py-2.5 text-sm font-medium text-white transition hover:bg-brand-600 disabled:opacity-70 sm:w-auto shadow-xs"
             >
               {isSaving && <Loader2 size={16} className="animate-spin" />}
               <span>{isSaving ? t("profile.saving") : t("profile.confirm")}</span>

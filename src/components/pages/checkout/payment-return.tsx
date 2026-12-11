@@ -195,7 +195,7 @@ export default function PaymentReturnPage() {
   const totalAmount = order?.pricing?.totalAmount || payment?.amount || 0;
 
   return (
-    <div className="min-h-screen bg-[#f8fafc] px-4 py-8 sm:py-12">
+    <div className="min-h-screen bg-[#f9f4f4] px-4 py-8 sm:py-12">
       <div className="mx-auto max-w-2xl">
         {/* Card Kết quả */}
         <div className="overflow-hidden rounded-2xl border border-gray-200/80 bg-white shadow-sm">
@@ -350,7 +350,7 @@ export default function PaymentReturnPage() {
                   {order?._id && (
                     <Link
                       to={`/orders/${order._id}`}
-                      className="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#ee4d2d] to-[#ff5722] px-5 py-3 text-xs font-bold text-white shadow-sm shadow-orange-500/20 transition hover:from-[#d73211] hover:to-[#ee4d2d]"
+                      className="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#ee4d2d] to-[#ff7337] px-5 py-3 text-xs font-bold text-white shadow-sm shadow-orange-500/20 transition hover:from-[#d73211] hover:to-[#ee4d2d]"
                     >
                       <FileText className="h-4 w-4" />
                       {t("paymentReturn.viewOrderDetail")}
@@ -372,7 +372,7 @@ export default function PaymentReturnPage() {
                     type="button"
                     onClick={handleRetryPayment}
                     disabled={isRetrying}
-                    className="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#ee4d2d] to-[#ff5722] px-5 py-3 text-xs font-bold text-white shadow-sm shadow-orange-500/20 transition hover:from-[#d73211] hover:to-[#ee4d2d] disabled:opacity-50"
+                    className="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#ee4d2d] to-[#ff7337] px-5 py-3 text-xs font-bold text-white shadow-sm shadow-orange-500/20 transition hover:from-[#d73211] hover:to-[#ee4d2d] disabled:opacity-50"
                   >
                     {isRetrying ? (
                       <>

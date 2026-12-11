@@ -128,7 +128,7 @@ export default function TicketDetailPage() {
   if (isLoading) {
     return (
       <div className="flex justify-center py-20">
-        <Loader2 size={28} className="animate-spin text-blue-600" />
+        <Loader2 size={28} className="animate-spin text-brand-500" />
       </div>
     );
   }
@@ -139,7 +139,7 @@ export default function TicketDetailPage() {
         <div className="rounded-xl border border-red-200 bg-red-50 p-6 text-sm text-red-700">
           {error || t("ticketDetail.notFound")}
         </div>
-        <Link to="/account/support" className="mt-4 inline-block text-sm text-blue-600 hover:underline">
+        <Link to="/account/support" className="mt-4 inline-block text-sm text-brand-600 hover:underline">
           {t("ticketDetail.backToList")}
         </Link>
       </div>
@@ -154,7 +154,7 @@ export default function TicketDetailPage() {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <Link
           to="/account/support"
-          className="inline-flex items-center gap-1.5 text-sm font-medium text-gray-600 hover:text-blue-600"
+          className="inline-flex items-center gap-1.5 text-sm font-medium text-gray-600 hover:text-brand-600"
         >
           <ArrowLeft size={16} />
           <span>{t("ticketDetail.backToMySupport")}</span>
@@ -174,12 +174,12 @@ export default function TicketDetailPage() {
       <div className="rounded-2xl border border-gray-200 bg-white p-6 shadow-xs">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div>
-            <span className="font-mono text-xs font-bold text-blue-600">
+            <span className="font-mono text-xs font-bold text-brand-600">
               {ticket.ticketNumber}
             </span>
             <h1 className="mt-1 text-xl font-bold text-gray-900">{ticket.subject}</h1>
           </div>
-          <span className="rounded-full border border-blue-200 bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-700">
+          <span className="rounded-full border border-brand-200 bg-brand-50 px-3 py-1 text-xs font-semibold text-brand-600">
             {t(`mySupport.status.${ticket.status}`, { defaultValue: ticket.status })}
           </span>
         </div>
@@ -225,7 +225,7 @@ export default function TicketDetailPage() {
                 <div
                   className={`max-w-[85%] rounded-2xl px-4 py-2.5 text-sm ${
                     isUser
-                      ? "bg-blue-600 text-white rounded-br-sm"
+                      ? "bg-brand-500 text-white rounded-br-sm"
                       : "bg-gray-100 text-gray-800 rounded-bl-sm"
                   }`}
                 >
@@ -282,11 +282,11 @@ export default function TicketDetailPage() {
               value={replyText}
               onChange={(e) => setReplyText(e.target.value)}
               placeholder={t("ticketDetail.replyPlaceholder")}
-              className="w-full rounded-xl border border-gray-300 px-3.5 py-2.5 text-sm outline-none focus:border-blue-500"
+              className="w-full rounded-xl border border-gray-300 px-3.5 py-2.5 text-sm outline-none focus:border-brand-500"
             />
 
             <div className="flex items-center justify-between">
-              <label className="inline-flex cursor-pointer items-center gap-1.5 text-xs font-medium text-gray-600 hover:text-blue-600">
+              <label className="inline-flex cursor-pointer items-center gap-1.5 text-xs font-medium text-gray-600 hover:text-brand-600">
                 {isUploading ? <Loader2 size={14} className="animate-spin" /> : <Paperclip size={14} />}
                 <span>{t("ticketDetail.attachFile")}</span>
                 <input type="file" multiple onChange={handleFileChange} className="hidden" />
@@ -295,7 +295,7 @@ export default function TicketDetailPage() {
               <button
                 type="submit"
                 disabled={isSending || isUploading || (!replyText.trim() && attachments.length === 0)}
-                className="inline-flex items-center gap-1.5 rounded-lg bg-blue-600 px-4 py-2 text-xs font-semibold text-white hover:bg-blue-700 disabled:opacity-50"
+                className="inline-flex items-center gap-1.5 rounded-lg bg-brand-500 px-4 py-2 text-xs font-semibold text-white hover:bg-brand-600 disabled:opacity-50"
               >
                 {isSending ? <Loader2 size={14} className="animate-spin" /> : <Send size={14} />}
                 <span>{t("ticketDetail.sendReply")}</span>

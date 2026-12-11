@@ -138,7 +138,7 @@ export default function EmailVerification({
   };
 
   return (
-    <main className="min-h-screen w-full bg-white flex items-center justify-center px-4 py-8 sm:px-6 lg:px-8">
+    <main className="min-h-screen w-full bg-[#f9f4f4] flex items-center justify-center px-4 py-8 sm:px-6 lg:px-8">
       <div className="w-full max-w-md mx-auto">
         {/* Heading */}
         <div className="mb-8 sm:mb-10">
@@ -182,8 +182,8 @@ export default function EmailVerification({
                 font-semibold text-gray-900
                 outline-none
                 transition-all duration-200
-                focus:border-[#F15A24]
-                focus:ring-2 focus:ring-[#F15A24]/10
+                focus:border-[#ee4d2d]
+                focus:ring-2 focus:ring-[#ee4d2d]/10
                 disabled:bg-gray-100 disabled:text-gray-400
               "
             />
@@ -209,7 +209,7 @@ export default function EmailVerification({
                 ? "text-red-500"
                 : remainingTime <= 60
                 ? "text-orange-500"
-                : "text-[#F15A24]"
+                : "text-[#ee4d2d]"
             }`}
           >
             {formatTime(remainingTime)}
@@ -227,7 +227,7 @@ export default function EmailVerification({
             transition-all duration-200
             ${
               isVerifyEnabled
-                ? "bg-[#F15A24] text-white hover:bg-[#D94A1B] active:scale-[0.99] cursor-pointer shadow-md shadow-orange-500/20"
+                ? "bg-[#ee4d2d] text-white hover:bg-[#d73211] active:scale-[0.99] cursor-pointer shadow-md shadow-orange-500/20"
                 : "bg-gray-200 text-gray-400 cursor-not-allowed"
             }
           `}
@@ -248,7 +248,7 @@ export default function EmailVerification({
               transition-colors
               ${
                 isExpired
-                  ? "text-[#F15A24] hover:text-[#D94A1B] cursor-pointer"
+                  ? "text-[#ee4d2d] hover:text-[#d73211] cursor-pointer"
                   : "text-gray-400 cursor-not-allowed"
               }
             `}
@@ -269,7 +269,7 @@ export default function EmailVerification({
             <button
               type="button"
               onClick={onBack}
-              className="text-sm text-gray-500 hover:text-[#F15A24] transition-colors"
+              className="text-sm text-gray-500 hover:text-[#ee4d2d] transition-colors"
             >
               {t("verifyOtp.backToEmail")}
             </button>
