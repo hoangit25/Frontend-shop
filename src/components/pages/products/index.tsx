@@ -10,7 +10,7 @@ import type { Product } from "../../types/product.type";
 export default function ProductList() {
   const { t } = useTranslation("products");
   const [page, setPage] = useState<number>(1);
-  const limit = 15;
+  const limit = 18;
   const sectionRef = useRef<HTMLElement>(null);
 
   // States hỗ trợ UX thêm giỏ hàng tối ưu từng sản phẩm
